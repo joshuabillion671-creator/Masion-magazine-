@@ -398,6 +398,35 @@ html.light .aux.ok{color:#1f7a3a}
 #au.pgmode .aum{color:#cfcfca}
 #au.pgmode .aux{color:#ff9b9b}
 #au.pgmode .aux.ok{color:#8fd19e}
+.lsel{flex:none;width:56%;max-width:230px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:600 1rem system-ui,sans-serif}
+#au.pgmode .alm{max-height:55vh;overflow-y:auto}
+.alo.on{background:#ffffff22}
+.alo b{font-weight:700}
+/* ---- sign in / sign up: compact, calm, fits the screen ---- */
+#au.pgmode .aub{max-width:420px;justify-content:flex-start;padding:calc(56px + env(safe-area-inset-top,0px)) 22px calc(16px + env(safe-area-inset-bottom,0px));height:100%;height:100dvh}
+#au.pgmode .aub::before,#au.pgmode .aub::after{content:"";flex:1 0 0}
+#au.pgmode .alang{top:calc(12px + env(safe-area-inset-top,0px));right:14px;padding:6px 10px;gap:6px;font-size:.78rem}
+#au.pgmode .alang svg:first-child{width:22px;height:15px}
+#au.pgmode .alang svg:last-child{width:14px;height:14px}
+#au.pgmode .alm{top:calc(50px + env(safe-area-inset-top,0px));right:14px;min-width:190px}
+#au.pgmode .abrand{gap:10px;margin-bottom:12px}
+.abm{width:34px;height:34px;border-radius:9px;font-size:1.15rem}
+.abn{font:600 .9rem Georgia,"Times New Roman",serif;letter-spacing:.32em;text-transform:uppercase}
+#au.pgmode h3{font:400 1.55rem Georgia,"Times New Roman",serif;letter-spacing:.02em;margin:2px 0 12px}
+#au.pgmode .fl{font:700 .68rem system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a8a8a2;margin:9px 0 5px}
+#au.pgmode .fl i{display:none}
+#au.pgmode input{height:46px;padding:0 15px;border-radius:13px;font-size:.96rem}
+#au.pgmode .pw input{padding-right:70px}
+#au.pgmode .eye{font-size:.8rem;padding:6px 10px}
+#au.pgmode .lnk{font:600 .82rem system-ui,sans-serif;padding:6px 0;margin-top:2px}
+#au.pgmode .btn{height:48px;border-radius:26px;font:700 .98rem system-ui,sans-serif;letter-spacing:.02em;margin-top:6px}
+#au.pgmode .aor{margin:12px 0 10px;font-size:.66rem;gap:12px}
+#au.pgmode .gbtn{height:46px;border-radius:26px;font-size:.98rem;background:transparent;border:1px solid #3a3a3a;gap:10px}
+#au.pgmode .gbtn svg{width:19px;height:19px}
+#au.pgmode .asw{margin:12px 0 0;font-size:.9rem}
+#au.pgmode .lnk.mid{font-size:.84rem;margin:2px auto 0;padding:6px 0}
+#au.pgmode .aux{min-height:1.15em;font-size:.84rem;margin-top:2px}
+#au.pgmode .aum{font-size:.95rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1c1c1c,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s;overflow:hidden}
@@ -985,8 +1014,13 @@ function recDl(t,u){try{const a=getDl();a.unshift({t:t||"Photo",u,d:Date.now()})
 const MENU=[["Browse",[["home","Home"],["cats","Categories"],["lib","My Library"],["dl","Downloads"]]],["Account",[["acct","My Account"],["set","Settings"]]],["Information",[["pp","Privacy Policy"],["tc","Terms & Conditions"],["contact","Contact Us"],["about","About Us"]]]];
 const MIC={"home": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z\"/></svg>", "cats": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg>", "lib": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z\"/><path d=\"M4 21.5A2.5 2.5 0 0 1 6.5 19H20\"/></svg>", "dl": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4M4 20h16\"/></svg>", "acct": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/></svg>", "set": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/></svg>", "pp": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>", "tc": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v5h5M9 13h6M9 17h6\"/></svg>", "contact": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>", "about": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.01\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/></svg>"},MCH="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg>";
 const miBtn=(k,t,c)=>`<button class="mi${c||""}" data-mi="${k}"><span class="mic">${MIC[k]}</span><span class="mt">${esc(t)}</span>${c?"":`<span class="mch">${MCH}</span>`}</button>`;
-$("#smi").innerHTML=MENU.map(g=>`<div class="msl">${esc(g[0])}</div>`+g[1].map(m=>miBtn(m[0],m[1])).join("")).join("")+`<div class="msl"></div>`+miBtn("out","Logout"," lg");
-function openMenu(){const pic=myPic(),a=$("#sav");$("#smn").textContent=AU?(AU.n||"Welcome"):"Welcome";$("#sme").textContent=AU?AU.e:"You are not signed in";
+MIC.signin="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3\"/></svg>";MIC.signup="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6\"/></svg>";
+function renderMenu(){
+ const acct=AU?[["acct","My Account"],["set","Settings"]]:[["signin","Sign In"],["signup","Sign Up"],["set","Settings"]];
+ const G=[["Browse",MENU[0][1]],["Account",acct],["Information",MENU[2][1]]];
+ $("#smi").innerHTML=G.map(g=>`<div class="msl">${esc(g[0])}</div>`+g[1].map(m=>miBtn(m[0],m[1])).join("")).join("")+(AU?`<div class="msl"></div>`+miBtn("out","Logout"," lg"):"")}
+renderMenu();
+function openMenu(){renderMenu();const pic=myPic(),a=$("#sav");$("#smn").textContent=AU?(AU.n||"Welcome"):"Welcome";$("#sme").textContent=AU?AU.e:"You are not signed in";
  a.style.backgroundImage=pic?"url("+pic+")":"";a.innerHTML=pic?"":(AU?esc((((AU.n||AU.e||"?").trim()[0])||"?").toUpperCase()):USVG);
  $("#sm").classList.add("on");$("#sm").setAttribute("aria-hidden","false");paintNav()}
 function closeMenu(){$("#sm").classList.remove("on");$("#sm").setAttribute("aria-hidden","true");paintNav()}
@@ -1024,7 +1058,7 @@ set:()=>{const pic=myPic();return{t:"Settings",h:`<h3>Profile Settings</h3>`+(AU
 <p><b>Email</b><br>${esc(AU.e)}</p>`:`<p>Sign in to add your name and picture.</p><button class="pbtn" data-act="signin">Sign in or sign up</button>`)+
 `<h3>Notifications</h3>`+rowT("🔔 Notifications","notif",ST.notif,"Alerts on this phone")+
 `<h3>Display</h3>`+rowT("🌙 Dark Mode","dark",ST.dark,"Turn OFF for a white screen")+
-`<h3>Language</h3><div class="bigb"><span>🌐 English<small>More languages are coming soon</small></span><span class="tgl on">✓</span></div>
+`<h3>Language</h3><div class="bigb"><span>🌐 Language</span><select class="lsel" id="stlang" aria-label="App language">${LANGS.map(l=>`<option value="${l[1]}"${l[1]===LANG?" selected":""}>${esc(l[0])}</option>`).join("")}</select></div><p class="note" id="stln">${LANG==="en"?"":"Saved. The app text will appear in this language once translations are added."}</p>
 <h3>Storage</h3><button class="bigb" data-act="clear"><span>🧹 Clear Cache<small>Removes saved pictures. Your account and library stay.</small></span><span>›</span></button>
 <h3>About this app</h3><div class="bigb"><span>App Version</span><b>${APP_VERSION}</b></div>`}},
 priv:()=>({t:"Privacy",h:`<p>Simple words. Tap a button to jump to a part.</p>
@@ -1070,6 +1104,8 @@ $("#sm").addEventListener("click",e=>{const b=e.target.closest("[data-mi]");if(!
  if(m==="cats")return openPage("cats");
  if(m==="lib"){closeMenu();closePage();if(cur)closeMag();showFav();scrollTo(0,0);return}
  if(m==="dl")return openPage("dl");
+ if(m==="signin"){closeMenu();return openAuth("in")}
+ if(m==="signup"){closeMenu();return openAuth("up")}
  if(m==="acct"){closeMenu();return openAuth(AU?"acct":"in")}
  if(m==="set")return openPage("set");
  if(m==="pp")return openPage("priv","pp");
@@ -1123,6 +1159,18 @@ $("#bnav").addEventListener("click",e=>{const b=e.target.closest("[data-bn]");if
  if(k==="lib"){closePage();showFav();scrollTo(0,0);return}
  if(k==="cty"){closePage();showCountries();scrollTo(0,0);return}
  if(k==="menu")return openMenu()});
+const LANGS=[["English","en"],["French","fr"],["Spanish","es"],["Portuguese","pt"],["German","de"],["Italian","it"],["Dutch","nl"],["Russian","ru"],["Arabic","ar"],["Chinese Simplified","zh-CN"],["Chinese Traditional","zh-TW"],["Japanese","ja"],["Korean","ko"],["Hindi","hi"],["Bengali","bn"],["Urdu","ur"],["Turkish","tr"],["Persian","fa"],["Swahili","sw"],["Hausa","ha"],["Yoruba","yo"],["Igbo","ig"],["Amharic","am"],["Somali","so"],["Zulu","zu"],["Xhosa","xh"],["Afrikaans","af"],["Shona","sn"],["Tamil","ta"],["Telugu","te"],["Marathi","mr"],["Punjabi","pa"],["Gujarati","gu"],["Malayalam","ml"],["Kannada","kn"],["Thai","th"],["Vietnamese","vi"],["Indonesian","id"],["Malay","ms"],["Filipino","fil"],["Nepali","ne"],["Sinhala","si"],["Khmer","km"],["Burmese","my"],["Polish","pl"],["Ukrainian","uk"],["Romanian","ro"],["Hungarian","hu"],["Czech","cs"],["Greek","el"],["Hebrew","he"],["Swedish","sv"],["Norwegian","no"],["Danish","da"],["Finnish","fi"],["Bulgarian","bg"],["Croatian","hr"],["Serbian","sr"],["Slovak","sk"],["Catalan","ca"]];
+const getLang=()=>{try{const v=localStorage.getItem("mwlang");if(LANGS.some(l=>l[1]===v))return v}catch(e){}return"en"};
+let LANG=getLang();window.APP_LANG=LANG;
+const langName=c=>(LANGS.find(l=>l[1]===c)||LANGS[0])[0];
+function paintLang(){const p=$("#alang");if(p){p.querySelector("span").textContent=LANG.split("-")[0].toUpperCase();const f=p.querySelector("svg");if(f)f.style.display=LANG==="en"?"":"none"}
+ const m=$("#alm");if(m)m.innerHTML=LANGS.map(l=>`<button class="alo${l[1]===LANG?" on":""}" type="button" data-lc="${l[1]}"><span>${esc(l[0])}</span>${l[1]===LANG?"<b>✓</b>":""}</button>`).join("")}
+function setLang(c){if(!LANGS.some(l=>l[1]===c))c="en";LANG=c;window.APP_LANG=c;try{localStorage.setItem("mwlang",c)}catch(e){}
+ paintLang();document.dispatchEvent(new CustomEvent("mw-lang",{detail:c}));tst("Language saved: "+langName(c));
+ const n=$("#stln");if(n)n.textContent=c==="en"?"":"Saved. The app text will appear in this language once translations are added."}
+$("#pgc").addEventListener("change",e=>{if(e.target.id==="stlang")setLang(e.target.value)});
+$("#alm").addEventListener("click",e=>{const b=e.target.closest("[data-lc]");if(b){setLang(b.dataset.lc);$("#alm").hidden=true;$("#alang").setAttribute("aria-expanded","false")}});
+paintLang();
 $("#scx").onclick=()=>setScope("");$("#scc").onclick=()=>{showCountries();scrollTo(0,0)};
 document.addEventListener("click",function lk(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}document.removeEventListener("click",lk)},{once:true});
 applyTheme();paintAcc();paintNav();
