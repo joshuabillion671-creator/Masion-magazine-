@@ -427,6 +427,15 @@ html.light .aux.ok{color:#1f7a3a}
 #au.pgmode .lnk.mid{font-size:.84rem;margin:2px auto 0;padding:6px 0}
 #au.pgmode .aux{min-height:1.15em;font-size:.84rem;margin-top:2px}
 #au.pgmode .aum{font-size:.95rem}
+.dmb{width:100%;max-width:460px;background:var(--paper);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+#dm{position:fixed;inset:0;z-index:57;background:#000b;display:none;align-items:flex-end;justify-content:center}
+#dm.on{display:flex}
+.dmb h3{font-size:1.35rem;margin:0 0 8px}
+.dmb p{margin:0 0 14px;font:1rem/1.55 system-ui,sans-serif;color:var(--mu)}
+.dmg{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--red);color:#111;font:800 1.05rem system-ui,sans-serif}
+.dmg:disabled{opacity:.45}
+html.light .dmg{color:#fff}
+.dmb .lnk{display:block;margin:8px auto 0;background:none;border:0;color:var(--mu);text-decoration:underline;padding:10px;font:.95rem system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1c1c1c,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s;overflow:hidden}
@@ -443,7 +452,14 @@ html.light .aux.ok{color:#1f7a3a}
 .ibar i{display:block;height:100%;background:#d8d8d2;animation:fill 7s linear forwards}
 @keyframes fill{from{width:0}to{width:100%}}
 #skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
-</style></head><body>
+</style><link rel="dns-prefetch" href="//nap5k.com"><link rel="dns-prefetch" href="//n6wxm.com">
+<script>
+/* Monetag In-Page Push (banner) - starts after the opening movie so it never slows or covers it */
+window.addEventListener('load',function(){setTimeout(function(){
+(function(s){s.dataset.zone='12512106',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+},12000)});
+</script>
+</head><body>
 <div id="intro" aria-label="Welcome"><button class="tb" id="skip">Skip</button>
 <div class="stage"><div class="stars"></div><div class="world" id="world"></div></div>
 <div class="dim"></div><div class="sweep"></div>
@@ -492,6 +508,7 @@ html.light .aux.ok{color:#1f7a3a}
   <button class="btn" id="aua2">Allow saving photos</button><button class="lnk mid" id="aud">Not now</button></div>
  <div id="aus4" hidden><p class="aum" id="aua"></p><button class="btn" id="auo">Sign out</button></div>
  <p class="aux" id="aux"></p></div></div>
+<div id="dm" aria-hidden="true"><div class="dmb"><h3>Download this magazine</h3><p id="dmp"></p><button class="dmg" id="dmg" disabled>Please wait…</button><button class="lnk" id="dmc">Cancel</button></div></div>
 <div id="tst" role="status"></div>
 <div id="ptr" role="status" aria-label="Refreshing"></div>
 <div id="zv" aria-label="Zoomed photo"><button class="zx tb" data-zx>✕ Close</button><img alt=""><div class="zb"><button data-zo aria-label="Zoom out">−</button><button data-zi aria-label="Zoom in">＋</button></div></div>
@@ -755,7 +772,7 @@ function draw(dir){
  else if(cur.ph.length){const ix=(pg+1+(cur.sd||0))%cur.ph.length,u=cur.ph[ix];cur.phi=ix;im=u[0];cr=credit(u)}
  if(!im){const w=cur.pages.find(x=>x.w&&x.thumb);if(w){im=w.thumb;cr=""}}
  cur.im=im;cur.imT=p.h;
- $("#rd").innerHTML=`<div class="rb"><button class="tb" data-x>← Back</button><button class="tb" data-h="${esc(cur.k)}">${on?"♥ Saved":"♡ Save"}</button></div>
+ $("#rd").innerHTML=`<div class="rb"><button class="tb" data-x>← Back</button><button class="tb" data-dm>⬇ Download</button><button class="tb" data-h="${esc(cur.k)}">${on?"♥ Saved":"♡ Save"}</button></div>
  <div class="sheet ${dir}"><div class="mn">${esc(cur.lbl)}</div>${im?`<div class="ph ${wk?"wk":""}"><img alt="${esc(p.h)}" decoding="async" src="${esc(im)}" onerror="${wk?"window.badImg&&window.badImg(this)":"window.badPh&&window.badPh(this)"}"><button class="dlb" data-dl aria-label="Download this photo">⬇</button></div>`:""}<h3>${esc(p.h)}</h3>${p.desc?`<div class="cr d">${esc(p.desc)}</div>`:""}<div id="tx">${body(p)}</div><div class="oth"><h4>Explore other types of magazines</h4><div class="rail2" id="oth"></div></div></div>
  <div class="ctl"><button data-pv ${pg?"":"disabled"}>◀ Prev</button><label class="pn">Page <input id="pn" type="number" inputmode="numeric" min="1" max="12000" value="${pg+1}" aria-label="Page number"></label><button data-nx ${(pg<n-1||cur.more)?"":"disabled"}>Next ▶</button></div>`;
  $("#rd").scrollTop=0;ensure();if(cur.st&&cur.more)cur.st.ensure(pg-cur.bl+120);
@@ -796,6 +813,7 @@ async function dlPhoto(){
  catch(e){if(e&&e.name==="AbortError")return;window.open(u,"_blank")}}
 document.addEventListener("click",e=>{
  const t=e.target;
+ if(t.closest("[data-dm]"))return openDm();
  if(t.closest("[data-zx]"))return closeZoom();
  if(t.closest("[data-zi]"))return zoomBy(1.4);
  if(t.closest("[data-zo]"))return zoomBy(1/1.4);
@@ -1171,6 +1189,39 @@ function setLang(c){if(!LANGS.some(l=>l[1]===c))c="en";LANG=c;window.APP_LANG=c;
 $("#pgc").addEventListener("change",e=>{if(e.target.id==="stlang")setLang(e.target.value)});
 $("#alm").addEventListener("click",e=>{const b=e.target.closest("[data-lc]");if(b){setLang(b.dataset.lc);$("#alm").hidden=true;$("#alang").setAttribute("aria-expanded","false")}});
 paintLang();
+/* ===== magazine download: ad first, then the file ===== */
+let dmT=0,dmAdAt=0,dmBusy=false;
+function showAd(){if(Date.now()-dmAdAt<45000)return;dmAdAt=Date.now();
+ (function(s){s.dataset.zone='12416002',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))}
+function closeDm(){clearInterval(dmT);$("#dm").classList.remove("on");$("#dm").setAttribute("aria-hidden","true")}
+function openDm(){
+ if(!cur||!cur.pages||!cur.pages.length)return;
+ const g=$("#dmg");let n=5;g.disabled=true;g.textContent="Please wait ("+n+")";
+ $("#dmp").textContent="A short ad may show first. Please close it, then tap the button below to get your magazine.";
+ $("#dm").classList.add("on");$("#dm").setAttribute("aria-hidden","false");showAd();
+ clearInterval(dmT);dmT=setInterval(()=>{n--;if(n<=0){clearInterval(dmT);g.disabled=false;g.textContent="⬇ Download now"}else g.textContent="Please wait ("+n+")"},1000)}
+async function buildIssue(){
+ const m=cur,name=(m.lbl.split(": ").slice(1).join(": ")||m.lbl),pgs=m.pages.slice(0,60);
+ const need=pgs.filter(p=>p.w&&!(p.h in m.txt));
+ for(let i=0;i<need.length;i+=20){const part=need.slice(i,i+20);
+  const j=await jf("https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exlimit=20&titles="+encodeURIComponent(part.map(p=>p.h).join("|"))+"&format=json&origin=*&maxage=86400&smaxage=86400");
+  if(j)Object.values((j.query||{}).pages||{}).forEach(p=>{m.txt[p.title]=paras(p.extract)});
+  part.forEach(p=>{if(!(p.h in m.txt))m.txt[p.h]=[]})}
+ const body=pgs.map((p,i)=>{const ps=p.w?(m.txt[p.h]||[]):(p.p||[]);const img=p.w&&p.thumb?p.thumb:(m.ph.length?m.ph[(i+1)%m.ph.length][0]:"");
+  return `<section><small>Page ${i+1}</small><h2>${esc(p.h)}</h2>${img?`<img src="${esc(img)}" alt="">`:""}${p.desc?`<p class="d">${esc(p.desc)}</p>`:""}${ps.map(t=>`<p>${esc(t)}</p>`).join("")}</section>`}).join("\n");
+ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)} | Maison Weekly</title><style>body{margin:0;background:#0c0c0c;color:#e6e6e1;font:18px/1.7 Georgia,serif}main{max-width:720px;margin:auto;padding:24px 18px 60px}header{text-align:center;padding:30px 0 10px;border-bottom:1px solid #2c2c2c}header b{letter-spacing:.34em;font:600 .85rem Georgia,serif;color:#a8a8a2}h1{font-weight:400;margin:10px 0 6px}section{padding:26px 0;border-bottom:1px solid #2c2c2c}section small{letter-spacing:.14em;text-transform:uppercase;color:#a8a8a2;font:700 .7rem system-ui}h2{margin:6px 0 12px;font-size:1.6rem;line-height:1.2}img{width:100%;border-radius:12px;margin:6px 0 12px}.d{font-style:italic;color:#bdbdb6}</style></head><body><main><header><b>MAISON WEEKLY</b><h1>${esc(name)}</h1></header>${body}</main></body></html>`;
+ return {name,html}}
+$("#dmc").onclick=closeDm;
+$("#dm").addEventListener("click",e=>{if(e.target.id==="dm")closeDm()});
+$("#dmg").onclick=async()=>{
+ if(dmBusy||!cur)return;dmBusy=true;const g=$("#dmg");g.disabled=true;g.textContent="Preparing…";
+ try{const {name,html}=await buildIssue(),a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+  a.download=(name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()||"magazine")+".html";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  closeDm();tst("Your magazine is downloading.")}
+ catch(e){g.disabled=false;g.textContent="⬇ Download now";tst("Sorry, the download did not work. Please try again.")}
+ dmBusy=false};
 $("#scx").onclick=()=>setScope("");$("#scc").onclick=()=>{showCountries();scrollTo(0,0)};
 document.addEventListener("click",function lk(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}document.removeEventListener("click",lk)},{once:true});
 applyTheme();paintAcc();paintNav();
