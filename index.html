@@ -512,6 +512,13 @@ body:has(#vfull.on) #bnav{display:none}
 .vmh{font:700 .8rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:22px 0 10px}
 .vmg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 24px}
 .vmg .pvid video{aspect-ratio:3/4}
+.news .nph,.news img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;background:#1c1c1c}
+.news .pt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news .pt b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:3.75em}
+.news.noimg{display:flex;flex-direction:column;justify-content:flex-end}
+.news.noimg .pt b{-webkit-line-clamp:6;height:7.5em;font-size:1.05rem}
+#main .pcard.news,#more:not(.mas) .pcard.news,.vmg .pcard.news{margin:0;align-self:start}
+.nread{display:inline-block;text-decoration:none;margin:6px 0 12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1c1c1c,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s;overflow:hidden}
@@ -707,6 +714,201 @@ const tpn=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;retu
 const NOW=new Date(),YEAR=NOW.getFullYear(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][NOW.getMonth()];
 const nof=t=>MON+" "+YEAR;
 const tpa=t=>`tp tp${tpn(t)}" data-no="${nof(t)}`;
+/* ===================== LATEST NEWS: real articles, real dates =====================
+   Source: the GDELT Project (through /netlify/functions/news or /api/news, or direct).
+   Every category has its own search words, headline filter and ranking speed. */
+const NEWSC={ /* [search words, words a headline must have, speed, short words for the backup source] */
+ furniture:['(furniture OR sofa OR armchair OR "dining table")',/furniture|sofa|couch|armchair|chair|table|cabinet|wardrobe|mattress|bedroom|desk/i,"slow","furniture"],
+ food:['(recipe OR cooking OR restaurant OR "food trends")',/recipe|food|cook|chef|restaurant|dish|meal|kitchen|bake|baking|flavou?r|cuisine|drink/i,"mid","recipe"],
+ fashion:['(fashion OR runway OR "street style")',/fashion|style|outfit|runway|couture|designer|collection|wear|dress|sneaker|model/i,"mid","fashion"],
+ books:['("new book" OR novel OR author OR "book review")',/\bbooks?\b|novel|author|reading|literary|librar|memoir|poet/i,"mid","book novel"],
+ leather:['(leather OR handbag OR "leather jacket" OR "leather goods")',/leather|handbag|jacket|boots?\b|shoes?\b|\bbags?\b|belt|wallet/i,"slow","leather"],
+ beauty:['(skincare OR hairstyle OR hairstyles OR makeup OR "beauty trends")',/beauty|skin|hair|makeup|cosmetic|fragrance|perfume|nails?\b|salon|braid|lipstick/i,"mid","beauty hairstyle"],
+ health:['(fitness OR workout OR nutrition OR wellness OR "healthy eating")',/health|fitness|workout|exercise|diet|nutrition|sleep|wellness|gym\b|running|yoga/i,"mid","fitness health"],
+ decor:['("interior design" OR "home decor" OR "interior trends")',/interior|decor|design|\bhomes?\b|living room|bedroom|kitchen|renovat/i,"slow","interior design"],
+ house:['(architecture OR "new homes" OR "house design" OR "real estate")',/house|\bhomes?\b|architect|apartment|building|property|housing|mansion|roof|estate/i,"slow","architecture homes"],
+ travel:['(travel OR tourism OR "travel destinations" OR holiday)',/travel|touris|destination|holiday|vacation|hotel|flight|\btrips?\b|resort|visit|beach|lifestyle/i,"mid","travel"],
+ love:['(wedding OR parenting OR "family life" OR relationships)',/wedding|marriage|family|families|parent|couple|relationship|mother|father|\blove\b|bride/i,"mid","wedding family"],
+ celeb:['(celebrity OR "red carpet" OR actress OR singer)',/celebrit|\bstars?\b|actor|actress|singer|rapper|red carpet|award|premiere|\bfans\b/i,"fast","celebrity"],
+ diy:['("home improvement" OR woodworking OR crafts OR "DIY project")',/\bdiy\b|craft|woodwork|renovat|build|handmade|repair|home improvement|sew|paint|makeover/i,"slow","home improvement"],
+ tech:['(smartphone OR iPhone OR Android OR gadget OR "artificial intelligence")',/phone|android|samsung|apple|google|gadget|\btech|laptop|\bapps?\b|chips?\b|\bai\b|robot|software|device|watch|earbud|tablet/i,"fast","smartphone technology"],
+ sports:['(football OR "premier league" OR basketball OR tennis OR athletics)',/football|soccer|league|match|\bcup\b|goal|basketball|\bnba\b|tennis|athlet|coach|player|olymp|boxing|sport|\bwins?\b|club/i,"fast","football"],
+ music:['(music OR album OR concert OR "new song")',/music|song|album|concert|singer|rapper|\btour\b|afrobeat|\btrack\b|band|festival/i,"fast","music"],
+ art:['("art exhibition" OR gallery OR photography OR museum)',/\barts?\b|artist|exhibit|gallery|museum|paint|sculpt|photograph|design/i,"mid","art photography"],
+ nature:['(wildlife OR "nature conservation" OR forest OR ocean)',/nature|wildlife|animal|bird|forest|ocean|conservation|species|national park|climate/i,"mid","wildlife nature"],
+ pets:['("pet owners" OR puppies OR kittens OR "animal shelter")',/\bpets?\b|\bdogs?\b|puppy|puppies|\bcats?\b|kitten|animal|\bvets?\b|shelter/i,"mid","pets dogs cats"],
+ science:['(science OR astronomy OR "space telescope" OR scientists)',/scien|space|nasa|astronom|planet|moon\b|mars\b|research|physics|telescope|study/i,"fast","science space"],
+ history:['(archaeology OR archaeologists OR "ancient history" OR heritage)',/histor|ancient|archaeolog|museum|heritage|century|ruins|artifact|unearth/i,"slow","archaeology"],
+ cars:['("electric vehicle" OR "new car" OR motorcycle OR automaker)',/\bcars?\b|vehicle|\bev\b|electric|\bsuv\b|motor|\bauto|tesla|toyota|\bbmw\b|truck|bike/i,"mid","car vehicle"],
+ movies:['(movie OR "box office" OR trailer OR "TV series")',/movie|film|trailer|box office|series|season|netflix|cinema|actor|director|episode/i,"fast","movie"],
+ education:['(education OR university OR students OR school)',/school|education|student|universit|teacher|learn|exam|college|campus|scholarship/i,"mid","education"],
+ business:['(business OR startup OR investing OR "personal finance")',/business|startup|company|market|invest|financ|money|bank|econom|entrepreneur|\bfund|stock/i,"fast","business finance"],
+ gardening:['(gardening OR garden OR "house plants" OR flowers)',/garden|plant|flower|\bseeds?\b|\bsoil\b|grow|lawn|\btrees?\b/i,"slow","gardening"],
+ kids:['("kids toys" OR "kids activities" OR playground OR parenting)',/\bkids?\b|child|\btoys?\b|school|\bplay|parent|family|baby|babies/i,"mid","children toys"]};
+/* fast = newest matters most; slow = a close match matters most */
+const PROF={fast:{hl:18,rel:1,rec:3,pop:1.5,img:.5,span:"3d"},mid:{hl:48,rel:2,rec:2,pop:1,img:1,span:"7d"},slow:{hl:120,rel:3,rec:1,pop:.5,img:1.5,span:"14d"}};
+const BADNEWS=/\b(election\w*|senat\w*|parliament\w*|president|presidential|presidency|minister\w*|government|lawmaker\w*|politic\w*|trump|biden|war|military|missile\w*|troops|kill(s|ed|er|ing)?|murder\w*|shooting\w*|gunman|shot dead|dead|dies|died|death\w*|suicide\w*|rape\w*|abuse\w*|assault\w*|stabb\w*|victim\w*|arrest\w*|lawsuit\w*|police|terror\w*|bomb\w*|protest\w*|tariff\w*|sanction\w*|crash(es|ed)?|porn\w*|nude\w*|naked|sex|sexual\w*|onlyfans|betting|casino\w*|gambling|rumou?rs?|gossip|cheating|leaked)\b/i;
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const NDATE=s=>{const m=/(\d{4})-?(\d\d)-?(\d\d)[T ]?(\d\d)?:?(\d\d)?/.exec(s||"");return m?Date.UTC(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):0};
+const fdate=d=>{if(!d)return"";const x=new Date(d);return x.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getMonth()]+(x.getFullYear()!==new Date().getFullYear()?" "+x.getFullYear():"")};
+const tidy=t=>String(t||"").replace(/\s+([,.:;!?%)\]])/g,"$1").replace(/([([])\s+/g,"$1").replace(/(\w)\s+(['’])\s*(s|t|re|ve|ll|d|m)\b/g,"$1$2$3").replace(/\s{2,}/g," ").trim();
+const NSTOP=new Set("the and for with from are was its this that new how why what your you has have will".split(" "));
+const sig=t=>new Set(t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").split(" ").filter(w=>w.length>2&&!NSTOP.has(w)));
+const alike=(a,b)=>{let n=0;a.forEach(w=>{if(b.has(w))n++});return n/(a.size+b.size-n||1)};
+/* drop bad or off-topic headlines, merge copies of the same story */
+function cleanNews(list,keep){
+ const out=[];
+ for(const x of list||[]){
+  const u=String(x.url||""),t=tidy(x.title);
+  if(!/^https?:\/\//i.test(u)||t.length<15||BADNEWS.test(t)||(keep&&!keep(t)))continue;
+  const a={u,t,img:/^https:\/\//i.test(x.socialimage||"")?x.socialimage:"",d:NDATE(x.seendate),src:String(x.domain||"").replace(/^www\./,""),s:sig(t)};
+  const hit=out.find(o=>o.u===u||alike(o.s,a.s)>=.55);
+  if(hit){hit.doms.add(a.src);if(!hit.img)hit.img=a.img;if(a.d>hit.d)hit.d=a.d}
+  else{a.doms=new Set([a.src]);a.key=[...a.s].sort().join(" ").slice(0,90);out.push(a)}
+ }
+ return out}
+/* what you already saw moves down, so the feed is fresh when you come back */
+let SEENN=[];try{SEENN=JSON.parse(localStorage.getItem("mwseen")||"[]")}catch(e){}
+const seenSet=new Set(SEENN);
+function markSeen(k){if(!k||seenSet.has(k))return;seenSet.add(k);SEENN.push(k);if(SEENN.length>600)SEENN=SEENN.slice(-600);try{localStorage.setItem("mwseen",JSON.stringify(SEENN))}catch(e){}}
+/* interests learned from opening, saving, liking and searching */
+let INT={};try{INT=JSON.parse(localStorage.getItem("mwint")||"{}")||{}}catch(e){}
+function bump(s,n){if(!s||!DATA[s])return;for(const k in INT)INT[k]*=.97;INT[s]=Math.min(12,(INT[s]||0)+n);try{localStorage.setItem("mwint",JSON.stringify(INT))}catch(e){}}
+function secOf(k){try{const f=info(k);return f.s||f.ctx||""}catch(e){return""}}
+/* score = closeness + newness + how many sites carry it + picture + your interest */
+function rankNews(list,p,sec,penalty){
+ const now=Date.now(),mine=Math.min(1,(INT[sec]||0)/8);
+ return list.map(a=>{const rec=Math.pow(.5,Math.max(0,now-a.d)/36e5/p.hl);
+  a.sc=p.rel*(a.rel||0)+p.rec*rec+p.pop*Math.min(1,Math.log2(a.doms.size)/3)+p.img*(a.img?1:0)+.5*mine-(penalty&&seenSet.has(a.key)?2.5:0);
+  a.sec=sec;return a}).sort((x,y)=>y.sc-x.sc)}
+const NEWS_TTL=18e5,NINF={},GQ=[];let newsFn=null,newsAt=0,gqBusy=false;
+async function tryJSON(u){const c=new AbortController(),id=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)return{status:r.status};return await r.json()}catch(e){return null}finally{clearTimeout(id)}}
+/* direct GDELT calls: one every 5.5 s, the newest request first (that is the page you are on) */
+function gdeltDirect(url){return new Promise(res=>{GQ.push({url,res});if(GQ.length>6)GQ.shift().res(null);pumpGQ()})}
+async function pumpGQ(){if(gqBusy)return;gqBusy=true;
+ while(GQ.length){const w=newsAt+5500-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));const job=GQ.pop();if(!job)break;newsAt=Date.now();job.res(await tryJSON(job.url))}
+ gqBusy=false}
+function newsRaw(q,plain,span){const k=span+":"+q;return NINF[k]||(NINF[k]=newsFetch(q,plain,span).finally(()=>{delete NINF[k]}))}
+async function newsFetch(q,plain,span){
+ const key="mwn:"+span+":"+q;let c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
+ if(c&&Date.now()-c.at<NEWS_TTL)return c.a;
+ let j=null;
+ if(/^https?:/.test(location.protocol)&&newsFn!==""){
+  const qs="?q="+encodeURIComponent(q)+"&p="+encodeURIComponent(plain||"")+"&t="+span;
+  for(const b of newsFn?[newsFn]:["/.netlify/functions/news","/api/news"]){
+   const r=await tryJSON(b+qs);
+   if(r&&Array.isArray(r.articles)){newsFn=b;j=r;break}
+   if(r&&r.status===502){newsFn=b;break}}
+  if(!j&&!newsFn)newsFn=""}
+ if(!j){ /* no server function, or it failed: ask GDELT directly, one request every 5.5 s */
+  j=await gdeltDirect("https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&sort=datedesc&maxrecords=60&timespan="+span+"&query="+encodeURIComponent(q+" sourcelang:english"))}
+ if(j&&Array.isArray(j.articles)){
+  try{localStorage.setItem(key,JSON.stringify({at:Date.now(),a:j.articles}))}catch(e){try{Object.keys(localStorage).filter(x=>x.startsWith("mwn:")).forEach(x=>localStorage.removeItem(x))}catch(e2){}}
+  return j.articles}
+ return c?c.a:[]}
+function newsCfg(s){if(NEWSC[s])return NEWSC[s];const n=SEC[s]||s,w=n.split(/[^A-Za-z]+/).filter(x=>x.length>3);
+ return[w.length>1?"("+w.join(" OR ")+")":(w[0]||n),new RegExp(w.map(reEsc).join("|")||reEsc(n),"i"),"mid",n]} /* new categories work too */
+const COUNTRYW={"United States":["United States","U\\.S\\.","American"],"United Kingdom":["United Kingdom","\\bUK\\b","British","Britain"],"Netherlands":["Netherlands","Dutch"],"France":["France","French"],"Spain":["Spain","Spanish"],"Côte d'Ivoire":["Ivory Coast","Ivoire","Ivorian"]};
+const qWord=c=>/[^A-Za-z]/.test(c)?'"'+c+'"':c;
+async function newsFor(s){
+ const c=newsCfg(s),p=PROF[c[2]];let q=c[0],plain=c[3],span=p.span,keep=t=>c[1].test(t);
+ if(country){const re=new RegExp((COUNTRYW[country]||[reEsc(country)]).join("|"),"i");q=qWord(country)+" "+q;plain=country+" "+plain;span="14d";keep=t=>re.test(t)}
+ const list=cleanNews(await newsRaw(q,plain,span),keep),all=new RegExp(c[1].source,"gi");
+ list.forEach(a=>{a.rel=Math.min(2,(a.t.match(all)||[]).length)/2});
+ return rankNews(list,p,s,true)}
+/* ---------- search: exact matches first, then all words, nothing else ---------- */
+const FILL=new Set("latest newest new recent current today todays trending news the a an of for in on and with my best pics pictures photos ideas".split(" "));
+function terms(q){const w=String(q).toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu," ").split(/\s+/).filter(Boolean);
+ const k=w.filter((x,i)=>!FILL.has(x)||(x==="new"&&/^(york|zealand|delhi|orleans|jersey)$/.test(w[i+1]||"")));return k.length?k:w}
+const cleanQ=q=>terms(q).join(" ")||q;
+const stem=w=>/\d/.test(w)?w:w.length>4&&w.endsWith("ies")?w.slice(0,-3)+"y":w.length>4&&/(ch|sh|x)es$/.test(w)?w.slice(0,-2):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w;
+function tierOf(title,q){const k=terms(q),t=String(title);if(!k.length)return 0;const ph=k.join(" ");
+ if(new RegExp("\\b"+reEsc(ph).replace(/ /g,"\\s*")+(/\d$/.test(ph)?"(?!\\d)":""),"i").test(t))return 2;
+ return k.every(w=>new RegExp("\\b"+reEsc(stem(w))+(/^\d+$/.test(w)?"\\b":""),"i").test(t))?1:0}
+async function newsSearchList(q,scope){
+ const k=terms(q),ph=k.join(" ");if(ph.length<3)return[];
+ let ctx=scope?" "+newsCfg(scope)[0]:"";if(country)ctx+=" "+qWord(country);
+ const keep=t=>tierOf(t,q)>0,long=k.filter(w=>w.length>2);
+ const raw=await newsRaw((k.length>1?'"'+ph+'"':ph)+ctx,ph,"1month");
+ let list=cleanNews(raw,keep);
+ if(list.length<4&&k.length>1&&long.length)list=cleanNews(raw.concat(await newsRaw(long.join(" ")+ctx,ph,"1month")),keep);
+ list.forEach(a=>{a.rel=tierOf(a.t,q)});
+ return rankNews(list,{hl:72,rel:0,rec:3,pop:1,img:1},scope||"",false).sort((x,y)=>y.rel-x.rel||y.sc-x.sc)}
+/* ---------- cards (same style as the Explore cards) ---------- */
+const NEWSM=new Map();let newsN=0,ntok=0,nsT=0,newsShown=new Set();const newsQ={};
+function newSlot(s){const el=document.createElement("div");el.className="pcard news wait";el.setAttribute("aria-busy","true");
+ el.innerHTML='<div class="nph"></div><div class="pt"><small>'+esc(SEC[s]||"Latest")+'</small><b>Finding new stories…</b></div>';return el}
+function fillNews(el,a){if(!el.isConnected)return;const id="n"+(++newsN);NEWSM.set(id,a);
+ el.className="pcard news"+(a.img?"":" noimg");el.removeAttribute("aria-busy");el.dataset.n=id;el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label","Open story: "+a.t);
+ el.innerHTML=(a.img?'<img alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="'+esc(a.img)+'" onerror="newsNoImg(this)">':"")+'<div class="pt"><small>'+esc([fdate(a.d),a.src].filter(Boolean).join(" · "))+'</small><b>'+esc(a.t)+'</b></div>';
+ markSeen(a.key)}
+function newsNoImg(el){const c=el.closest(".pcard");if(c)c.classList.add("noimg");el.remove()}
+/* if no stories arrive, the empty places get new photos instead (never made-up news) */
+function photoFill(els,s){
+ const d=DATA[s];if(!d||country){els.forEach(e=>e.remove());return}
+ pics(d[0][1]).then(r=>{els.forEach((el,i)=>{if(!el.isConnected)return;const x=r[(seed+i*7)%r.length],m=(i+1)%d.length;
+   if(!x){el.remove();return}
+   el.className="pcard news";el.removeAttribute("aria-busy");el.dataset.k=s+":"+m;el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label","Open "+d[m][0]);
+   el.innerHTML='<img alt="" decoding="async" loading="lazy" src="'+esc(x[3]||x[0])+'" onerror="newsNoImg(this)"><div class="pt"><small>'+(x[4]?"Photo":"New photo")+" · "+esc(SEC[s]||"")+'</small><b>'+esc(d[m][0])+'</b></div>'})}).catch(()=>els.forEach(e=>e.remove()))}
+function fillSlots(els,list,s,shown){
+ const pick=list.filter(a=>!shown.has(a.key)).slice(0,els.length);
+ pick.forEach((a,i)=>{shown.add(a.key);fillNews(els[i],a)});
+ if(pick.length<els.length)photoFill(els.slice(pick.length),s);
+ return pick}
+/* which categories feed the ALL page: the ones you like first, then others in turn */
+function newsCats(n){const all=Object.keys(DATA),liked=all.filter(s=>(INT[s]||0)>=1).sort((a,b)=>INT[b]-INT[a]).slice(0,2);
+ const rest=all.filter(s=>!liked.includes(s)),off=(seed+new Date().getDate())%rest.length;
+ return liked.concat(rest.slice(off),rest.slice(0,off)).slice(0,n)}
+/* category pages: newest stories first; ALL: a few from several categories */
+function newsLobby(){
+ const main=$("#main");if(!main)return;
+ if(view==="search")return newsSearch($("#q").value);
+ if(view!=="sec"||sec==="new")return;
+ const my=++ntok,all=!sec||sec==="all",cats=all?newsCats(3):[sec],per=all?2:4,shown=new Set();newsShown=shown;
+ cats.forEach((s,i)=>{const els=[];for(let n=0;n<per;n++){const el=newSlot(s);main.insertBefore(el,main.children[i*6+n]||null);els.push(el)}
+  newsFor(s).then(list=>{if(my!==ntok||view!=="sec")return;const used=fillSlots(els,list,s,shown);newsQ[s]=list.filter(a=>!used.includes(a))})})}
+async function newsMore(){
+ if(view!=="sec"||country||sec==="new")return;const my=ntok,keys=Object.keys(DATA);
+ const s=(!sec||sec==="all")?newsCats(keys.length)[(moreN+2)%keys.length]:sec;
+ if(!newsQ[s]||!newsQ[s].length)newsQ[s]=await newsFor(s);
+ if(my!==ntok||view!=="sec")return;
+ const pick=newsQ[s].filter(a=>!newsShown.has(a.key)).slice(0,2);newsQ[s]=newsQ[s].filter(a=>!pick.includes(a));
+ pick.forEach(a=>{newsShown.add(a.key);const el=newSlot(s);$("#more").appendChild(el);fillNews(el,a)})}
+function newsExplore(s,n){
+ const bx=$("#more");if(view!=="explore"||!bx)return;
+ const cats=n===0?newsCats(2):[s];if(n===0)newsShown=new Set();
+ cats.forEach((c,i)=>{const els=[newSlot(c),newSlot(c)];
+  if(n===0){const ref=bx.children[i*4]||null;els.forEach(e=>bx.insertBefore(e,ref))}else els.forEach(e=>bx.appendChild(e));
+  newsFor(c).then(list=>{if(view!=="explore")return;fillSlots(els,list,c,newsShown)})})}
+function newsSearch(raw){
+ clearTimeout(nsT);const q=String(raw||"").trim();if(q.length<3)return;
+ nsT=setTimeout(async()=>{
+  if(view!=="search"||$("#q").value.trim()!==q)return;
+  const main=$("#main");if(!main)return;const my=++ntok;
+  const els=[0,1,2,3].map(n=>{const el=newSlot("");main.insertBefore(el,main.children[n+1]||null);return el});
+  const list=await newsSearchList(q,exScope);
+  if(my!==ntok||view!=="search"){els.forEach(e=>e.remove());return}
+  els.forEach((el,i)=>{if(list[i])fillNews(el,list[i]);else el.remove()});
+  const t=terms(q).join(" ");Object.keys(DATA).filter(k=>newsCfg(k)[1].test(t)).slice(0,2).forEach(k=>bump(k,1.5))},900)}
+/* a story opens like a magazine page; the full article stays on the publisher's site */
+function openNews(id){
+ const a=NEWSM.get(id);if(!a)return;
+ const rd=$("#rd"),open=rd.classList.contains("on");
+ if(!open){keepY=window.scrollY;vbStack=[]}else vbStack.push(rd.innerHTML);
+ bump(a.sec,1);rd.style.removeProperty("--paper");rd.dataset.tint="";
+ rd.classList.add("on");document.body.style.overflow="hidden";
+ rd.innerHTML=`<div class="rb">${vbStack.length?'<button class="tb" data-vback>← Back</button>':'<button class="tb" data-x>← Back</button>'}</div>
+ <div class="sheet"><div class="mn">${esc(SEC[a.sec]||"Latest news")}</div>
+ ${a.img?`<div class="ph"><img alt="" referrerpolicy="no-referrer" src="${esc(a.img)}" onerror="this.parentNode.remove()"></div>`:""}
+ <h3>${esc(a.t)}</h3><div class="cr d">${esc([fdate(a.d),a.src].filter(Boolean).join(" · "))}</div>
+ <p class="t">The full story is on ${esc(a.src||"the publisher's site")}.</p>
+ <a class="pbtn nread" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">Read the full story ↗</a>
+ <div class="cr">Headlines found with <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">the GDELT Project</a></div>
+ <h4 class="vmh" id="nmh">More like this</h4><div class="vmg" id="nmore"></div></div>`;
+ rd.scrollTop=0;
+ const seenU=new Set([a.u]),more=[...NEWSM.values()].filter(x=>x.sec===a.sec&&!seenU.has(x.u)&&seenU.add(x.u)).slice(0,6);
+ const box=$("#nmore");more.forEach(x=>{const el=newSlot(x.sec);box.appendChild(el);fillNews(el,x)});
+ if(!more.length)$("#nmh").remove()}
 function info(k){
  if(k.startsWith("n:")){const s=k.slice(2);return{title:(SEC[s]||s)+" · Latest "+YEAR,sub:"Latest "+YEAR,q:(DATA[s]&&DATA[s][0][1])||s,s:null,dyn:1,c:"",t:"",ctx:s,nw:s,lt:1}}
  if(k.startsWith("c:")){const s=k.slice(2);return{title:SEC[s]||s,sub:"Category",q:(DATA[s]&&DATA[s][0][1])||s,s,cat:1}}
@@ -723,6 +925,7 @@ function paint(keys,msg){setTimeout(lobbyVideos,0);
  $("#main").className="";$("#main").innerHTML=keys.length?keys.map(coverHTML).join(""):`<p class="msg">${msg}</p>`;
  $("#err").style.display="none";failed=false;
  document.querySelectorAll("#main .cv").forEach(el=>COVIO?COVIO.observe(el):loadCover(el));
+ newsLobby();
 }
 function dropCover(el){if(!el.isConnected)return;if(document.querySelectorAll("#main .cv").length<=1)return;el.remove()}
 function setCover(el,r){const im=el.querySelector("img");let t=0;im.onload=()=>{el.style.animation="none"};const nx=()=>{const x=pk(r);if(!x)return;if(t++>3)return dropCover(el);im.onerror=nx;im.src=x[3]||x[0];im.hidden=false};nx()}
@@ -739,7 +942,7 @@ async function loadMore(reset){
  items.forEach(p=>moreSeen.add(p.h));
  bx.insertAdjacentHTML("beforeend",items.map(p=>{const k="m:"+encodeURIComponent(JSON.stringify([s,p.h])),on=favs.includes(k);
   return `<div class="cv ${tpa(p.h)}" role="button" tabindex="0" data-k="${esc(k)}" aria-label="Open ${esc(p.h)}"><img alt="" decoding="async" loading="lazy" src="${esc(p.thumb.replace(/\/\d+px-/,"/300px-"))}" onerror="this.closest('.cv').remove()"><div class="ct"><small>${esc(SEC[s]||"")}</small><b>${esc(p.h)}</b></div><button class="ht ${on?"on":""}" data-h="${esc(k)}" aria-label="Favourite">${on?"♥":"♡"}</button></div>`}).join(""));
- moreN++;moreBusy=false;
+ moreN++;moreBusy=false;newsMore();
  if(items.length<6&&moreN<60)loadMore(false)}
 function paintScope(){const b=$("#scope");if(!b)return;b.hidden=!country;if(country){b.querySelector("b").textContent=country;$("#scf").textContent=flag(country)}}
 function setScope(c){country=c||"";try{sessionStorage.setItem("mwsc",country)}catch(e){}paintScope();showSec("all");scrollTo(0,0)}
@@ -763,7 +966,7 @@ function doSearch(t){
  view="search";setTab();$("#st").textContent="Results for "+raw+(scope?" in "+(SEC[scope]||scope):"")+(country?" · "+country:"");
  const r=[dk(scope,country,raw)];
  if(!country)Object.keys(DATA).filter(x=>!scope||x===scope).forEach(s=>DATA[s].forEach((a,i)=>{if((a[0]+" "+SEC[s]).toLowerCase().includes(l)||a[1].includes(l))r.push(s+":"+i)}));
- paint(r);exTerm=raw;pinStart("search");
+ paint(r);exTerm=cleanQ(raw);pinStart("search");
 }
 let cur=null,pg=0;
 const HOUSE=[["Modern Bungalow","modern bungalow house"],["Duplex House","duplex house"],["Mansions","luxury mansion house"],["Apartments","apartment building"],["Building Plans","house blueprint plan"],["Roofing","house roof"],["Tiles And Flooring","floor tiles"],["Fence And Gate","house gate fence"],["House With Pool","house swimming pool"],["Small Affordable Homes","small house"]];
@@ -834,7 +1037,7 @@ const tl=()=>cur.more?Math.max(cur.pages.length,10000).toLocaleString("en-US")+"
 function upd(){if(!cur)return;const t=$("#pt");if(t)t.textContent=tl();const n=$("#pn");if(n)n.max=Math.max(cur.pages.length,10000);const b=document.querySelector("[data-nx]");if(b)b.disabled=!(pg<cur.pages.length-1||cur.more)}
 async function openMag(k){
  if(!cur)keepY=window.scrollY;
- const f=info(k);cur={k,s:f.s,lbl:f.sub+": "+f.title,pages:[],ph:[],txt:{},busy:{},more:true,sd:seed,st:null,bl:0,vids:[]};pg=0;loadMagVids(k,f);saveState();
+ const f=info(k);bump(f.s||f.ctx,1);cur={k,s:f.s,lbl:f.sub+": "+f.title,pages:[],ph:[],txt:{},busy:{},more:true,sd:seed,st:null,bl:0,vids:[]};pg=0;loadMagVids(k,f);saveState();
  $("#rd").classList.add("on");document.body.style.overflow="hidden";
  $("#rd").innerHTML='<div class="rb"><button class="tb" data-x>← Back</button></div><p class="msg" style="padding:24px 16px">Searching…</p>';
  const base=f.dyn?[]:pagesOf(f.s,f.a),phP=pics(f.pq||f.q,f.lt).catch(()=>[]);let first=false,saved=false;cur.bl=base.length;
@@ -918,7 +1121,7 @@ async function go(d){
  if(!cur||n>=cur.pages.length)return;pg=n;draw(d>0?"n":"p")}
 function closeMag(){setTimeout(()=>scrollTo(0,keepY),0);$("#rd").classList.remove("on");document.body.style.overflow="";cur=null;saveState();if(view==="fav")showFav()}
 function toggleFav(k){
- const i=favs.indexOf(k);i>=0?favs.splice(i,1):favs.push(k);
+ const i=favs.indexOf(k);i>=0?favs.splice(i,1):favs.push(k);if(i<0)bump(secOf(k),3);
  try{localStorage.setItem("mwf2",JSON.stringify(favs))}catch(e){}
  const on=i<0;
  document.querySelectorAll('.ht[data-h="'+k+'"]').forEach(b=>{b.classList.toggle("on",on);b.textContent=on?"♥":"♡"});
@@ -1277,7 +1480,7 @@ async function togNotif(){
  saveST();rePage()}
 function clearCache(){
  if(!confirm("Clear saved pictures and page lists? Your account, library and settings stay."))return;
- try{Object.keys(localStorage).filter(k=>/^(mq\d?:|ml\d?:|badimg|mwst2)/.test(k)).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("mwst")}catch(e){}
+ try{Object.keys(localStorage).filter(k=>/^(mq\d?:|ml\d?:|mwn:|mwseen|vc\d?:|badimg|mwst2)/.test(k)).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("mwst")}catch(e){}
  [memo,WL,WP,LM].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));BAD.clear();
  tst("Cache cleared. Pictures will load fresh.")}
 function saveName(){const v=($("#stn").value||"").trim().slice(0,40);if(v.length<2){tst("Please type your name.");return}AU.n=v;try{localStorage.setItem("mwn:"+AU.e,v)}catch(e){}saveAU();fbLoad().then(a=>a.currentUser&&a.currentUser.updateProfile({displayName:v})).catch(()=>{});tst("Name saved.");rePage()}
@@ -1380,8 +1583,9 @@ $("#dmg").onclick=async()=>{
  dmBusy=false};
 /* ===== Explore + search results: many magazines at once ===== */
 let exN=0,exBusy=false,exSeen=new Set(),exKind="",exTerm="",exScope=null;
-function pickSec(n){const c=[];favs.forEach(k=>{let x=null;if(k.startsWith("m:")){try{x=JSON.parse(decodeURIComponent(k.slice(2)))[0]}catch(e){}}else x=k.split(":")[0];if(x&&DATA[x])c.push(x)});
- const pool=(c.length&&n%3!==2)?c:Object.keys(DATA);return pool[(seed+n*7)%pool.length]}
+function pickSec(n){const all=Object.keys(DATA),w=[];
+ all.forEach(k=>{const sc=(INT[k]||0)+favs.filter(f=>secOf(f)===k).length*2;for(let i=0;i<Math.min(4,Math.round(sc));i++)w.push(k)});
+ const pool=(w.length&&n%3!==2)?w:all;return pool[(seed+n*7)%pool.length]}
 /* ----- Trending: real most-viewed Wikipedia articles from the last few days ----- */
 let trC=null;
 async function trendingList(){
@@ -1406,12 +1610,14 @@ async function loadPins(){
  if(exKind!==kind||(kind==="explore"&&view!=="explore")||(kind==="search"&&view!=="search")||r.err){exBusy=false;return}
  const items=r.l.filter(p=>!exSeen.has(p.h)&&!BAD.has(p.h)&&((kind==="search"&&!exScope)||relOK(s,p,true))).slice(0,30);
  items.forEach(p=>exSeen.add(p.h));
+ if(kind==="search")items.sort((a,b)=>tierOf(b.h,exTerm)-tierOf(a.h,exTerm));
  const vids=await commonsVids(kw,kind==="search"?exN*24:0);
  if(exKind!==kind||(kind==="explore"&&view!=="explore")||(kind==="search"&&view!=="search")){exBusy=false;return}
  let vi=0,html="";
  items.forEach((p,k)=>{if(k%2===1&&vi<vids.length){html+=pvideo(s,p,vids[vi++])}else html+=pcard(p,s)});
  if(kind==="explore"&&exN===0){const tr=(await trendingList()).filter(p=>!exSeen.has(p.h));tr.forEach(p=>exSeen.add(p.h));html=tr.map(p=>pcard(p,"")).join("")+html}
  bx.insertAdjacentHTML("beforeend",html);
+ if(kind==="explore")newsExplore(s,exN);
  bx.querySelectorAll(".pvid:not([data-o])").forEach(el=>{el.dataset.o=1;const vd=el.querySelector("video");
   vd.addEventListener("error",()=>el.remove(),true);if(VIO)VIO.observe(el)});
  exN++;exBusy=false;
@@ -1506,9 +1712,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#vfull").classLi
 function pcard(p,s){const k="m:"+encodeURIComponent(JSON.stringify([s,p.h]));
  return `<div class="pcard" role="button" tabindex="0" data-k="${esc(k)}" aria-label="Open ${esc(p.h)}"><img alt="" decoding="async" loading="lazy" src="${esc(p.thumb.replace(/\/\d+px-/,"/360px-"))}" onerror="this.closest('.pcard').remove()"><div class="pt"><small>${esc(SEC[s]||"Magazine")}</small><b>${esc(p.h)}</b></div></div>`}
 function showExplore(){view="explore";$("#q").value="";$("#st").textContent="Explore";setTab();$("#main").className="";$("#main").innerHTML="";pinStart("explore")}
-document.addEventListener("click",e=>{const c=e.target.closest(".pcard");if(!c)return;
+document.addEventListener("click",e=>{const c=e.target.closest(".pcard");if(!c||c.classList.contains("wait"))return;
+ if(c.dataset.n){openNews(c.dataset.n);return}
  if(c.classList.contains("pvid")){openVideo(c);return}
- openMag(c.dataset.k)});
+ if(c.dataset.k)openMag(c.dataset.k)});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("pcard"))e.target.click()});
 /* ===== like, comment, share on every page ===== */
 const SO=(()=>{try{const o=JSON.parse(localStorage.getItem("mwsoc")||"{}");o.likes=o.likes||{};o.cm=o.cm||{};return o}catch(e){return{likes:{},cm:{}}}})();
@@ -1536,7 +1743,7 @@ async function paintSoc(pid){
  $("#soln").textContent=Math.max(likes,mine?1:0);$("#socn").textContent=cms;$("#sol").classList.toggle("on",mine)}
 async function likeToggle(){
  if(!AU){tst("Please sign in or sign up first to like.");return}
- const pid=pidOf(cur.pages[pg]),on=!SO.likes[pid];on?SO.likes[pid]=1:delete SO.likes[pid];saveSO();
+ const pid=pidOf(cur.pages[pg]),on=!SO.likes[pid];on?SO.likes[pid]=1:delete SO.likes[pid];saveSO();if(on&&cur&&cur.s)bump(cur.s,2);
  const db=await fsGet();if(db){try{const r=db.collection("pages").doc(pid).collection("likes").doc(AU.s);on?await r.set({t:Date.now()}):await r.delete()}catch(e){fsErr(e)}}
  paintSoc(pid)}
 async function loadComments(pid){
