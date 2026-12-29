@@ -777,33 +777,45 @@ const tpn=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;retu
 const NOW=new Date(),YEAR=NOW.getFullYear(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][NOW.getMonth()];
 const nof=t=>MON+" "+YEAR;
 const tpa=t=>`tp tp${tpn(t)}" data-no="${nof(t)}`;
-/* ===================== PHOTO SAFETY CHECK ===================== */
-/* Every photo is checked by an AI service before it is saved. If the check fails for any reason, nothing is saved. */
-const MODMSG={
+/* ===================== PHOTO SAFETY CHECK (runs on the phone) ===================== */
+/* The app's own AI: an open model (nsfwjs) that runs in the browser. No key, no server.
+   It checks nudity and sexual content. It does NOT check violence or gore (see notes).
+   If the AI cannot start, or cannot check a photo, the photo is NOT saved. */
+const AIMSG={
  adult:"This photo was removed. It shows adult or sexual content, which is not allowed here.",
- violence:"This photo was removed. It shows violent or graphic content, which is not allowed here.",
  racy:"This photo was removed. It is too revealing for this app.",
- "bad-image":"That photo could not be used. Try a smaller one.",
- "not-configured":"Photo checks are not set up yet, so photos cannot be saved right now.",
- "api-error":"We could not check this photo right now. Please try again later.",
- unavailable:"We could not check this photo right now. Please try again later.",
- "not-deployed":"The photo check is not turned on for this website yet, so photos cannot be saved here.",
- "server-error":"The photo check had a problem on the server, so photos cannot be saved right now.",
- busy:"Too many photo checks at the moment. Please wait a minute and try again."};
+ "ai-unavailable":"The photo check could not start on this phone. Check your connection and try again.",
+ "ai-error":"We could not check this photo. Please try another photo.",
+ "bad-image":"That photo could not be used. Try a smaller one."};
+const MODMSG=AIMSG;
+const AISRC={
+ tf:["/ai/tf.min.js","https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"],
+ nsfw:["/ai/nsfwjs.min.js","https://unpkg.com/nsfwjs"],
+ model:["/ai/model/","https://nsfwjs.com/quant_nsfw_mobilenet/"]};
+let AIM=null,AIP=null;
+function aiScript(urls){return new Promise((res,rej)=>{let i=0;const go=()=>{if(i>=urls.length)return rej(new Error("script"));
+ const s=document.createElement("script");s.src=urls[i++];s.onload=()=>res();s.onerror=()=>{s.remove();go()};document.head.appendChild(s)};go()})}
+function aiModel(){
+ if(AIM)return Promise.resolve(AIM);
+ if(!AIP)AIP=(async()=>{
+  if(!window.tf)await aiScript(AISRC.tf);
+  if(!window.nsfwjs)await aiScript(AISRC.nsfw);
+  let last=null;
+  for(const m of AISRC.model){try{AIM=await nsfwjs.load(m);return AIM}catch(e){last=e}}
+  throw last||new Error("model")})().catch(e=>{AIP=null;throw e});
+ return AIP}
+function aiImg(d){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error("img"));im.src=d})}
+/* returns {ok:true} or {ok:false, code} */
 async function modCheck(dataUrl){
- let seen404=0,lastErr="";
- for(const u of ["/.netlify/functions/moderate","/api/moderate"]){
-  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
-   const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({image:dataUrl}),signal:c.signal});
-   clearTimeout(t);
-   if(r.status===404){seen404++;continue}
-   if(r.status===429)return{ok:false,code:"busy"};
-   if(!r.ok){lastErr=u+" "+r.status;console.error("photo check",lastErr);return{ok:false,code:"server-error"}}
-   const j=await r.json();return j&&j.ok===true?{ok:true}:{ok:false,code:(j&&j.code)||"unavailable"}
-  }catch(e){lastErr=u+" "+e.message;console.error("photo check",lastErr)}}
- /* neither address answered: the check is not deployed on this site */
- if(seen404===2)return{ok:false,code:"not-deployed"};
- return{ok:false,code:"unavailable"}}
+ let m;
+ try{m=await aiModel()}catch(e){console.error("photo AI did not start",e);return{ok:false,code:"ai-unavailable"}}
+ try{
+  const preds=await m.classify(await aiImg(dataUrl),5),p={};
+  preds.forEach(x=>{p[x.className]=x.probability});
+  if((p.Porn||0)>=0.5||(p.Hentai||0)>=0.5)return{ok:false,code:"adult"};
+  if((p.Sexy||0)>=0.7)return{ok:false,code:"racy"};
+  return{ok:true}
+ }catch(e){console.error("photo check failed",e);return{ok:false,code:"ai-error"}}}
 async function userPhotos(db,uids){
  const out={};
  await Promise.all([...new Set(uids.filter(Boolean))].map(async u=>{try{const s=await db.collection("users").doc(u).get();out[u]=s.exists?(s.data().photo||""):""}catch(e){out[u]=""}}));
