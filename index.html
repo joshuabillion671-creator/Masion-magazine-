@@ -519,6 +519,36 @@ body:has(#vfull.on) #bnav{display:none}
 .news.noimg .pt b{-webkit-line-clamp:6;height:7.5em;font-size:1.05rem}
 #main .pcard.news,#more:not(.mas) .pcard.news,.vmg .pcard.news{margin:0;align-self:start}
 .nread{display:inline-block;text-decoration:none;margin:6px 0 12px}
+.vslot{display:block;margin:0;aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,#1c1c1c,#0c0c0c);border:1px solid #ffffff12}
+/* steady tiles: each picture has its height reserved before it loads */
+#main .pvid video,#more .pvid video,.mas .pvid video{aspect-ratio:4/5;height:auto}
+.pvid .pt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.mas .pcard img,#main .pcard img{aspect-ratio:3/4;height:auto;width:100%}
+#main .news img,#main .news .nph{aspect-ratio:4/5}
+.composer{border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0 14px}
+.composer textarea{width:100%;min-height:72px;resize:vertical;background:transparent;border:0;color:var(--ink);font:500 1rem system-ui,sans-serif;outline:none}
+.crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.cbtn{padding:8px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink);font:600 .9rem system-ui;cursor:pointer}
+.crow .pbtn{margin-left:auto}
+.comtabs{display:flex;gap:8px;margin:12px 0}
+.comtabs button{padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);font:700 .85rem system-ui}
+.comtabs button.on{background:var(--ink);color:var(--paper)}
+.cpost{border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--paper)}
+.chd{display:flex;align-items:center;gap:10px}
+.cav{width:38px;height:38px;border-radius:50%;border:0;background:#2a2a2a;color:#fff;font:700 1rem system-ui;flex:none}
+.cav.big{width:76px;height:76px;font-size:1.8rem;margin:0 auto 8px;display:block}
+.cwho{flex:1;display:flex;flex-direction:column;min-width:0}
+.cname{background:none;border:0;padding:0;color:var(--ink);font:700 .95rem system-ui;text-align:left}
+.cwho small{color:var(--mu);font-size:.78rem}
+.cfol{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:20px;padding:6px 12px;font:700 .8rem system-ui}
+.cfol.on{background:var(--ink);color:var(--paper)}
+.ctx{margin:10px 0;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.cimg img{display:block;width:100%;border-radius:12px;max-height:70vh;object-fit:cover}
+.cact{display:flex;gap:18px;margin-top:10px}
+.clike,.crep{background:none;border:0;color:var(--ink);font:600 .95rem system-ui;padding:4px 0}
+.clike.on{color:#e0245e}
+.cprof{text-align:center;padding:8px 0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.cprof .cfol{margin:6px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1c1c1c,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s;overflow:hidden}
@@ -552,7 +582,7 @@ window.addEventListener('load',function(){setTimeout(function(){
 <header>
  <div class="top"><button class="ib" id="home" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><h1 class="notranslate" translate="no">MAISON WEEKLY</h1><button class="ib" id="fv" hidden aria-label="Saved magazines"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.8-9.6-9.4C.9 7.8 2.8 4.5 6.1 4.5c2.1 0 3.6 1.1 4.4 2.5h3C14.3 5.6 15.8 4.5 17.9 4.5c3.3 0 5.2 3.3 3.7 6.6C19.5 15.7 12 20.5 12 20.5z" transform="translate(0 .5)"/></svg></button><button class="ib" id="acc" hidden aria-label="Account"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div>
  <div class="srow"><div class="sbox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search anything…" aria-label="Search anything"></div></div>
- <div class="tabs" id="tabs"><button data-s="all">ALL</button><button data-s="furniture">FURNITURE</button><button data-s="food">FOOD</button><button data-s="fashion">FASHION</button><button data-s="books">BOOKS</button><button data-s="leather">LEATHER</button><button data-s="beauty">BEAUTY &amp; HAIR</button><button data-s="health">HEALTH &amp; FITNESS</button><button data-s="decor">HOME DECOR</button><button data-s="house">HOUSE</button><button data-s="travel">TRAVEL &amp; LIFESTYLE</button><button data-s="love">LOVE &amp; FAMILY</button><button data-s="celeb">CELEBRITY &amp; GIST</button><button data-s="diy">DIY</button><button data-s="tech">TECHNOLOGY &amp; PHONES</button><button data-s="sports">SPORTS</button><button data-s="music">MUSIC</button><button data-s="art">ART &amp; DESIGN</button><button data-s="nature">NATURE &amp; WILDLIFE</button><button data-s="pets">PETS &amp; ANIMALS</button><button data-s="science">SCIENCE &amp; SPACE</button><button data-s="history">HISTORY</button><button data-s="cars">CARS &amp; BIKES</button><button data-s="movies">MOVIES &amp; TV</button><button data-s="education">EDUCATION</button><button data-s="business">BUSINESS &amp; MONEY</button><button data-s="gardening">GARDENING</button><button data-s="kids">KIDS</button></div>
+ <div class="tabs" id="tabs"><button data-s="all">ALL</button><button data-s="furniture">FURNITURE</button><button data-s="food">FOOD</button><button data-s="fashion">FASHION</button><button data-s="books">BOOKS</button><button data-s="leather">LEATHER</button><button data-s="beauty">BEAUTY &amp; HAIR</button><button data-s="health">HEALTH &amp; FITNESS</button><button data-s="decor">HOME DECOR</button><button data-s="house">HOUSE</button><button data-s="travel">TRAVEL &amp; LIFESTYLE</button><button data-s="love">LOVE &amp; FAMILY</button><button data-s="celeb">CELEBRITY &amp; GIST</button><button data-s="diy">DIY</button><button data-s="tech">TECHNOLOGY &amp; PHONES</button><button data-s="sports">SPORTS</button><button data-s="music">MUSIC</button><button data-s="art">ART &amp; DESIGN</button><button data-s="nature">NATURE &amp; WILDLIFE</button><button data-s="pets">PETS &amp; ANIMALS</button><button data-s="science">SCIENCE &amp; SPACE</button><button data-s="history">HISTORY</button><button data-s="cars">CARS &amp; BIKES</button><button data-s="movies">MOVIES &amp; TV</button><button data-s="education">EDUCATION</button><button data-s="business">BUSINESS &amp; MONEY</button><button data-s="gardening">GARDENING</button><button data-s="kids">KIDS</button><button data-s="c_outfit">OUTFIT IDEAS</button><button data-s="c_cooking">COOKING</button><button data-s="c_quotes">QUOTES</button><button data-s="c_hairinsp">HAIR INSPIRATION</button><button data-s="c_plants">PLANTS</button><button data-s="c_tattoos">TATTOOS</button><button data-s="c_homereno">HOME RENOVATION</button><button data-s="c_party">PARTY IDEAS</button><button data-s="c_photo">PHOTOGRAPHY</button><button data-s="c_workouts">WORKOUTS</button><button data-s="c_baking">BAKING</button><button data-s="c_homedecor">HOME DECOR</button><button data-s="c_nails">NAIL TRENDS</button><button data-s="c_aesthetics">AESTHETICS</button><button data-s="c_classroom">CLASSROOM IDEAS</button><button data-s="c_popculture">POP CULTURE</button><button data-s="c_wallpapers">PHONE WALLPAPERS</button><button data-s="c_greetings">CUTE GREETINGS</button><button data-s="c_cars">CARS</button><button data-s="c_animals">CUTE ANIMALS</button><button data-s="c_smallspaces">SMALL SPACES</button><button data-s="c_sneakers">SNEAKERS</button><button data-s="c_anime">ANIME AND COMICS</button><button data-s="c_travel">TRAVEL</button><button data-s="c_weddings">WEDDINGS</button><button data-s="c_diyprojects">DIY PROJECTS</button><button data-s="c_games">VIDEO GAME CUSTOMIZATION</button><button data-s="c_drawing">DRAWING</button><button data-s="c_relaxation">RELAXATION</button></div>
 <div id="scope" hidden><span><i id="scf" style="font-style:normal"></i> Only <b></b></span><button id="scc">Change</button><button id="scx">✕ Show all</button></div></header>
 <div id="err"></div>
 <div id="showwrap"><p class="shl">Now showing · tap to read</p><section id="show" class="show" aria-label="Featured magazines"></section></div>
@@ -714,9 +744,152 @@ const tpn=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;retu
 const NOW=new Date(),YEAR=NOW.getFullYear(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][NOW.getMonth()];
 const nof=t=>MON+" "+YEAR;
 const tpa=t=>`tp tp${tpn(t)}" data-no="${nof(t)}`;
+/* ===================== COMMUNITY: post, like, follow ===================== */
+const COM={mode:"all",uid:null,cursor:null,seen:new Set(),busy:false};
+let cmImg="",fsP=null;
+function fsLoad(){return fsP||(fsP=fbLoad().then(()=>new Promise((res,rej)=>{
+ const t=document.createElement("script");t.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
+ t.onload=()=>res(firebase.firestore());t.onerror=()=>{fsP=null;rej(new Error("Could not load the community"))};document.head.appendChild(t)})))}
+const myUid=()=>(AU&&AU.s)||null;
+const myName=()=>(AU&&(AU.n||AU.e))||"Member";
+const FV=()=>firebase.firestore.FieldValue;
+const ago=ms=>{if(!ms)return"just now";const d=(Date.now()-ms)/1000;if(d<60)return"just now";if(d<3600)return Math.floor(d/60)+"m ago";if(d<86400)return Math.floor(d/3600)+"h ago";return Math.floor(d/86400)+"d ago"};
+const ini=n=>esc(((n||"?").trim()[0]||"?").toUpperCase());
+function comShell(){
+ const me=myUid();
+ return `${me?`<div class="composer"><textarea id="cmt" maxlength="300" placeholder="Share something…" aria-label="Write a post"></textarea>
+   <div class="crow"><label class="cbtn" for="cmimg">📷 Add photo</label><input type="file" id="cmimg" accept="image/*" hidden><span id="cmprev"></span><button class="pbtn" data-com="post">Post</button></div>
+   <p class="note" id="cmnote"></p></div>`:`<p class="note">Sign in to post, like and follow people.</p><button class="pbtn" data-com="signin">Sign in</button>`}
+ <div class="comtabs"><button data-com="tab" data-m="all" class="on">For you</button><button data-com="tab" data-m="follow">Following</button></div>
+ <div id="comfeed"></div><button class="pbtn" id="cmmore" data-com="more" hidden>Load more</button><p class="note" id="cmmsg"></p>`}
+function comGo(mode,uid){
+ COM.mode=mode;COM.uid=uid||null;COM.cursor=null;
+ $("#pgc").innerHTML=comShell();
+ document.querySelectorAll("[data-com=tab]").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+ if(mode==="all"||mode==="follow")comLoad(true)}
+async function ensureUser(db){const uid=myUid();if(!uid)return;const r=db.collection("users").doc(uid),s=await r.get();
+ if(!s.exists)await r.set({name:myName(),bio:"",followers:0,following:0,posts:0});
+ else if(s.data().name!==myName())await r.update({name:myName()})}
+async function followingIds(db){const s=await db.collection("follows").where("a","==",myUid()).get();return s.docs.map(d=>d.data().b)}
+async function comLoad(reset){
+ if(COM.busy)return;COM.busy=true;
+ const box=COM.mode==="user"?$("#composts"):$("#comfeed");
+ if(!box){COM.busy=false;return}
+ if(reset){COM.cursor=null;COM.seen=new Set();box.innerHTML='<p class="note">Loading…</p>'}
+ $("#cmmsg").textContent="";
+ try{
+  const db=await fsLoad();await ensureUser(db);let q;
+  if(COM.mode==="user")q=db.collection("posts").where("uid","==",COM.uid).orderBy("createdAt","desc");
+  else if(COM.mode==="follow"){
+   if(!myUid()){box.innerHTML='<p class="note">Sign in to see the people you follow.</p>';$("#cmmore").hidden=true;return}
+   const ids=await followingIds(db);
+   if(!ids.length){box.innerHTML='<p class="note">Follow people to see their posts here.</p>';$("#cmmore").hidden=true;return}
+   q=db.collection("posts").where("uid","in",ids.slice(0,30)).orderBy("createdAt","desc")}
+  else q=db.collection("posts").orderBy("createdAt","desc");
+  q=q.limit(15);if(COM.cursor)q=q.startAfter(COM.cursor);
+  const snap=await q.get();
+  if(reset)box.innerHTML="";
+  if(snap.empty&&reset)box.innerHTML=`<p class="note">${COM.mode==="user"?"No posts yet.":"No posts yet. Be the first to post!"}</p>`;
+  if(snap.docs.length)COM.cursor=snap.docs[snap.docs.length-1];
+  $("#cmmore").hidden=snap.size<15;
+  const me=myUid(),out=[];
+  for(const d of snap.docs){if(COM.seen.has(d.id))continue;COM.seen.add(d.id);out.push(await postHTML(db,d.id,d.data(),me))}
+  box.insertAdjacentHTML("beforeend",out.join(""))
+ }catch(e){
+  console.error(e);
+  $("#cmmsg").textContent="Could not load posts. Check your connection and try again.";
+  if(reset)box.innerHTML=""}
+ finally{COM.busy=false}}
+async function postHTML(db,id,p,me){
+ let liked=false,fol=false;
+ if(me){liked=(await db.collection("posts").doc(id).collection("likes").doc(me).get()).exists;
+  if(p.uid!==me)fol=(await db.collection("follows").doc(me+"_"+p.uid).get()).exists}
+ const when=p.createdAt&&p.createdAt.toMillis?p.createdAt.toMillis():0;
+ return `<article class="cpost" data-id="${esc(id)}">
+  <div class="chd"><button class="cav" data-com="user" data-uid="${esc(p.uid)}" aria-label="Open profile">${ini(p.name)}</button>
+   <div class="cwho"><button class="cname" data-com="user" data-uid="${esc(p.uid)}">${esc(p.name||"Member")}</button><small>${ago(when)}</small></div>
+   ${me&&me!==p.uid?`<button class="cfol${fol?" on":""}" data-com="follow" data-uid="${esc(p.uid)}">${fol?"Following":"Follow"}</button>`:""}</div>
+  ${p.text?`<p class="ctx">${esc(p.text)}</p>`:""}
+  ${p.img?`<div class="cimg"><img alt="" loading="lazy" src="${esc(p.img)}"></div>`:""}
+  <div class="cact"><button class="clike${liked?" on":""}" data-com="like" data-id="${esc(id)}" aria-pressed="${liked}">${liked?"♥":"♡"} <span>${p.likes||0}</span></button>
+   <button class="crep" data-com="report" data-id="${esc(id)}">Report</button></div></article>`}
+function compressImg(file){return new Promise((res,rej)=>{const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,720/Math.max(im.width,im.height));
+   const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+   let q=.78,d=c.toDataURL("image/jpeg",q);while(d.length>380000&&q>.45){q-=.08;d=c.toDataURL("image/jpeg",q)}
+   d.length>380000?rej(new Error("big")):res(d)};im.onerror=()=>rej(new Error("img"));im.src=r.result};
+ r.onerror=()=>rej(new Error("file"));r.readAsDataURL(file)})}
+async function comPost(){
+ if(!myUid()){openAuth("in");return}
+ const t=($("#cmt").value||"").trim(),note=$("#cmnote");
+ if(!t&&!cmImg){note.textContent="Write something or add a photo first.";return}
+ const btn=document.querySelector('[data-com="post"]');if(btn)btn.disabled=true;note.textContent="Posting…";
+ try{const db=await fsLoad();await ensureUser(db);
+  await db.collection("posts").add({uid:myUid(),name:myName(),text:t,img:cmImg,likes:0,createdAt:FV().serverTimestamp()});
+  db.collection("users").doc(myUid()).update({posts:FV().increment(1)}).catch(()=>{});
+  cmImg="";comGo("all");tst("Posted.")
+ }catch(e){console.error(e);note.textContent="Could not post. Check your connection and try again."}
+ finally{if(btn)btn.disabled=false}}
+async function comLike(id,btn){
+ if(!myUid()){openAuth("in");return}
+ const db=await fsLoad(),me=myUid(),pref=db.collection("posts").doc(id),lref=pref.collection("likes").doc(me);
+ try{await db.runTransaction(async tx=>{const l=await tx.get(lref),p=await tx.get(pref);if(!p.exists)return;
+   const n=p.data().likes||0;
+   if(l.exists){tx.delete(lref);tx.update(pref,{likes:Math.max(0,n-1)})}
+   else{tx.set(lref,{at:FV().serverTimestamp()});tx.update(pref,{likes:n+1})}});
+  const p=await pref.get(),on=(await lref.get()).exists;
+  btn.classList.toggle("on",on);btn.setAttribute("aria-pressed",on);btn.innerHTML=(on?"♥":"♡")+' <span>'+(p.data()||{}).likes+"</span>"
+ }catch(e){console.error(e);tst("Could not update the like.")}}
+async function comFollow(uid,btn){
+ if(!myUid()){openAuth("in");return}
+ if(uid===myUid())return;
+ const db=await fsLoad(),me=myUid(),fref=db.collection("follows").doc(me+"_"+uid);
+ const mref=db.collection("users").doc(me),tref=db.collection("users").doc(uid);
+ try{await db.runTransaction(async tx=>{const f=await tx.get(fref),m=await tx.get(mref),t=await tx.get(tref);
+   if(f.exists){tx.delete(fref);
+    if(m.exists)tx.update(mref,{following:Math.max(0,(m.data().following||0)-1)});
+    if(t.exists)tx.update(tref,{followers:Math.max(0,(t.data().followers||0)-1)})}
+   else{tx.set(fref,{a:me,b:uid,at:FV().serverTimestamp()});
+    if(m.exists)tx.update(mref,{following:(m.data().following||0)+1});
+    if(t.exists)tx.update(tref,{followers:(t.data().followers||0)+1})}});
+  const on=(await fref.get()).exists;
+  document.querySelectorAll(`[data-com="follow"][data-uid="${CSS.escape(uid)}"]`).forEach(b=>{b.textContent=on?"Following":"Follow";b.classList.toggle("on",on)});
+  if(COM.mode==="follow")comLoad(true)
+ }catch(e){console.error(e);tst("Could not update follow.")}}
+async function comOpenUser(uid){
+ try{const db=await fsLoad();
+  const u=await db.collection("users").doc(uid).get(),d=u.exists?u.data():{name:"Member",followers:0,following:0,posts:0};
+  let on=false;if(myUid()&&myUid()!==uid)on=(await db.collection("follows").doc(myUid()+"_"+uid).get()).exists;
+  COM.mode="user";COM.uid=uid;COM.cursor=null;
+  $("#comfeed").innerHTML=`<div class="cprof"><div class="cav big">${ini(d.name)}</div><h3>${esc(d.name||"Member")}</h3>
+   <p class="note">${d.followers||0} followers · ${d.following||0} following · ${d.posts||0} posts</p>
+   ${d.bio?`<p class="ctx">${esc(d.bio)}</p>`:""}
+   ${myUid()&&myUid()!==uid?`<button class="cfol${on?" on":""}" data-com="follow" data-uid="${esc(uid)}">${on?"Following":"Follow"}</button>`:""}
+   <button class="pbtn" data-com="tab" data-m="all">← Back to feed</button></div><div id="composts"></div>`;
+  $("#cmmore").hidden=true;
+  comLoad(true)
+ }catch(e){console.error(e);tst("Could not open this profile.")}}
+async function comReport(id){
+ if(!myUid()){openAuth("in");return}
+ try{const db=await fsLoad();await db.collection("reports").add({post:id,by:myUid(),at:FV().serverTimestamp()});tst("Thanks. We will review this post.")}
+ catch(e){console.error(e);tst("Could not send the report.")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-com]");if(!b)return;const a=b.dataset.com;
+ if(a==="signin")return openAuth("in");
+ if(a==="post")return comPost();
+ if(a==="more")return comLoad(false);
+ if(a==="tab")return comGo(b.dataset.m);
+ if(a==="user")return comOpenUser(b.dataset.uid);
+ if(a==="like")return comLike(b.dataset.id,b);
+ if(a==="follow")return comFollow(b.dataset.uid,b);
+ if(a==="report")return comReport(b.dataset.id)});
+document.addEventListener("change",e=>{if(e.target.id!=="cmimg")return;const f=e.target.files&&e.target.files[0];if(!f)return;
+ compressImg(f).then(d=>{cmImg=d;$("#cmprev").innerHTML='<img alt="" src="'+d+'" style="height:44px;border-radius:8px">'})
+  .catch(()=>{$("#cmnote").textContent="That photo could not be used. Try a smaller one."})});
 /* ===================== LATEST NEWS: real articles, real dates =====================
    Source: the GDELT Project (through /netlify/functions/news or /api/news, or direct).
    Every category has its own search words, headline filter and ranking speed. */
+const NEWSC_NEW={};
 const NEWSC={ /* [search words, words a headline must have, speed, short words for the backup source] */
  furniture:['(furniture OR sofa OR armchair OR "dining table")',/furniture|sofa|couch|armchair|chair|table|cabinet|wardrobe|mattress|bedroom|desk/i,"slow","furniture"],
  food:['(recipe OR cooking OR restaurant OR "food trends")',/recipe|food|cook|chef|restaurant|dish|meal|kitchen|bake|baking|flavou?r|cuisine|drink/i,"mid","recipe"],
@@ -822,9 +995,21 @@ function terms(q){const w=String(q).toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu,
  const k=w.filter((x,i)=>!FILL.has(x)||(x==="new"&&/^(york|zealand|delhi|orleans|jersey)$/.test(w[i+1]||"")));return k.length?k:w}
 const cleanQ=q=>terms(q).join(" ")||q;
 const stem=w=>/\d/.test(w)?w:w.length>4&&w.endsWith("ies")?w.slice(0,-3)+"y":w.length>4&&/(ch|sh|x)es$/.test(w)?w.slice(0,-2):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w;
+/* words that mean the same thing as the search, and wrong meanings to leave out */
+const SYN={anime:["anime","animated","animation","animator","manga"],animation:["animation","animated","animator","anime","cartoon"],
+ outfit:["outfit","clothing","fashion","attire","garment","dress"],cartoon:["cartoon","animated","animation","animator"],
+ wedding:["wedding","bride","bridal"],sneaker:["sneaker","trainer","footwear"],photography:["photography","photograph","photographer"],
+ workout:["workout","exercise","fitness"],tattoo:["tattoo","tattooing","tattooist"],car:["car","automobile"],baking:["baking","bake","baked"]};
+const NOTSENSE={outfit:/racing|motorsport|formula one|rally|\bteam\b|military|regiment|vehicle|automobile|\bcars?\b|\border\b|company|police/i};
+const VARIANTS={anime:["anime","anime series","anime studio","japanese animator","manga"],outfit:["fashion clothing","clothing style","dress fashion","attire"]};
+function matcher(q){const k=terms(q);if(!k.length)return()=>true;
+ const parts=k.map(w=>{const b=stem(w),a=SYN[b]||[b];return{b,r:new RegExp("(^|[^\\p{L}\\p{N}])("+a.map(reEsc).join("|")+")(s|es)?(?![\\p{L}\\p{N}])","iu")}});
+ return t=>parts.every(p=>p.r.test(t)&&!(NOTSENSE[p.b]&&NOTSENSE[p.b].test(t)))}
+const variants=q=>{const k=terms(q),v=k.length===1&&VARIANTS[stem(k[0])];return v||[k.join(" ")||q]};
 function tierOf(title,q){const k=terms(q),t=String(title);if(!k.length)return 0;const ph=k.join(" ");
+ const bad=k.some(w=>NOTSENSE[stem(w)]&&NOTSENSE[stem(w)].test(t));if(bad)return 0;
  if(new RegExp("\\b"+reEsc(ph).replace(/ /g,"\\s*")+(/\d$/.test(ph)?"(?!\\d)":""),"i").test(t))return 2;
- return k.every(w=>new RegExp("\\b"+reEsc(stem(w))+(/^\d+$/.test(w)?"\\b":""),"i").test(t))?1:0}
+ return matcher(q)(t)?1:0}
 async function newsSearchList(q,scope){
  const k=terms(q),ph=k.join(" ");if(ph.length<3)return[];
  let ctx=scope?" "+newsCfg(scope)[0]:"";if(country)ctx+=" "+qWord(country);
@@ -965,7 +1150,7 @@ function doSearch(t){
  if(view!=="search")exScope=(view==="sec"&&sec&&sec!=="all")?sec:null;const scope=exScope;
  view="search";setTab();$("#st").textContent="Results for "+raw+(scope?" in "+(SEC[scope]||scope):"")+(country?" · "+country:"");
  const r=[dk(scope,country,raw)];
- if(!country)Object.keys(DATA).filter(x=>!scope||x===scope).forEach(s=>DATA[s].forEach((a,i)=>{if((a[0]+" "+SEC[s]).toLowerCase().includes(l)||a[1].includes(l))r.push(s+":"+i)}));
+ if(!country)Object.keys(DATA).filter(x=>!scope||x===scope).forEach(s=>DATA[s].forEach((a,i)=>{if((matcher(raw)(a[0]+" "+a[1])&&!(/^outfit/.test(cleanQ(raw))&&!/outfit|dress|attire|clothing|ankara|kaftan|agbada|suit|denim|jeans|casual|layer|wardrobe|street style/i.test(a[0]+" "+a[1])))||cleanQ(SEC[s]||"")===cleanQ(raw))r.push(s+":"+i)}));
  paint(r);exTerm=cleanQ(raw);pinStart("search");
 }
 let cur=null,pg=0;
@@ -978,6 +1163,13 @@ Object.assign(GEN,{"beauty": ["hairstyle", "hair care", "skin care", "cosmetics"
 GEN.house=["house","bungalow","duplex","apartment","architecture","building","roof","construction","real estate","mansion","housing","home"];
 GEN.leather=["leather","leather jacket","leather goods","tanning","leather shoe","handbag","leather care","leather fashion","leatherworking","biker jacket","leather upholstery","belt clothing"];
 DATA.house=HOUSE;DATA.leather=LEATHER;Object.assign(DATA,{"books": [["Novels", "novel books"], ["Children's Books", "children book reading"], ["Cookbooks", "cookbook"], ["Biographies", "biography book"], ["Comics And Manga", "comic book manga"], ["Poetry", "poetry book"], ["Textbooks", "textbook study"], ["Science Fiction", "science fiction book"], ["Mystery And Crime", "mystery novel"], ["Religious Books", "religious book"]], "music": [["Afrobeats", "african music"], ["Hip Hop", "hip hop"], ["Pop Music", "pop concert"], ["Gospel", "gospel choir"], ["Jazz", "jazz saxophone"], ["Rock", "rock band"], ["Classical Music", "orchestra"], ["Reggae", "reggae"], ["Musical Instruments", "musical instruments"], ["Dance", "dancers"]], "art": [["Painting", "painting art"], ["Sculpture", "sculpture"], ["Photography", "photography camera"], ["Drawing", "drawing sketch"], ["Street Art", "street art mural"], ["Museums", "museum art gallery"], ["Graphic Design", "graphic design"], ["Fashion Illustration", "fashion illustration"], ["Pottery", "pottery"], ["Calligraphy", "calligraphy"]], "nature": [["Wild Animals", "wild animals"], ["Birds", "birds"], ["Oceans", "ocean sea"], ["Forests", "forest"], ["Mountains", "mountain"], ["Rivers And Lakes", "river lake"], ["Flowers", "flowers"], ["Insects", "insects"], ["Deserts", "desert"], ["Weather", "weather clouds"]], "pets": [["Dogs", "dog"], ["Cats", "cat"], ["Fish And Aquariums", "aquarium fish"], ["Horses", "horse"], ["Rabbits", "rabbit"], ["Pet Care", "pet care"], ["Parrots", "parrot"], ["Farm Animals", "farm animals"], ["Puppies", "puppy"], ["Kittens", "kitten"]], "science": [["Space", "space galaxy"], ["Planets", "planet"], ["Robots", "robot"], ["Chemistry", "chemistry laboratory"], ["Physics", "physics"], ["Medicine", "medicine doctor"], ["Inventions", "invention"], ["Computers", "computer"], ["Clean Energy", "solar energy"], ["Microscopes", "microscope"]], "history": [["Ancient Egypt", "ancient egypt"], ["African History", "african history"], ["Castles", "castle"], ["Famous Explorers", "explorer"], ["Old Maps", "old map"], ["Ancient Rome", "ancient rome"], ["Pyramids", "pyramid"], ["Artifacts", "artifacts museum"], ["Monuments", "monument"], ["Old Cities", "old city street"]], "cars": [["Sports Cars", "sports car"], ["SUVs", "suv car"], ["Electric Cars", "electric car"], ["Motorbikes", "motorcycle"], ["Trucks", "truck"], ["Buses", "bus"], ["Classic Cars", "classic car"], ["Car Care", "car maintenance"], ["Racing", "car racing"], ["Bicycles", "bicycle"]], "movies": [["Action Movies", "action movie"], ["Comedy", "comedy"], ["Animation", "animation cartoon"], ["Nollywood", "film set"], ["Documentaries", "documentary camera"], ["Cinema", "cinema theatre"], ["Movie Posters", "movie poster"], ["TV Series", "television"], ["Film Making", "film camera crew"], ["Theatre", "theatre stage"]], "education": [["Schools", "school classroom"], ["Universities", "university campus"], ["Learning Languages", "language learning"], ["Mathematics", "mathematics"], ["Libraries", "library"], ["Study Tips", "student studying"], ["Exams", "exam"], ["Graduation", "graduation"], ["Online Learning", "online learning laptop"], ["Kids Learning", "kids learning"]], "business": [["Startups", "startup office"], ["Money And Saving", "money saving"], ["Markets", "market"], ["Farming Business", "farm"], ["Shops And Retail", "shop retail"], ["Banking", "bank"], ["Jobs And Careers", "office work"], ["Entrepreneurs", "entrepreneur"], ["Online Business", "ecommerce"], ["Digital Money", "bitcoin"]], "gardening": [["Vegetable Gardens", "vegetable garden"], ["Flower Gardens", "flower garden"], ["Indoor Plants", "indoor plants"], ["Trees", "tree"], ["Herbs", "herbs"], ["Garden Tools", "garden tools"], ["Compost", "compost"], ["Fruit Trees", "fruit tree"], ["Landscaping", "landscaping"], ["Greenhouses", "greenhouse"]], "kids": [["Toys", "toys"], ["Cartoons", "cartoon"], ["Baby Care", "baby"], ["School Kids", "school children"], ["Playgrounds", "playground"], ["Kids Crafts", "kids crafts"], ["Storytime", "storytelling children"], ["Kids Games", "kids games"], ["Birthday Parties", "birthday party"], ["Kids Fashion", "kids fashion"]]});Object.assign(GEN,{"books": ["book", "novel", "literature", "children's literature", "cookbook", "biography", "comics", "manga", "poetry", "textbook", "science fiction", "detective fiction", "romance novel", "publishing", "library", "author"], "music": ["music", "musical instrument", "singer", "song", "orchestra", "jazz", "hip hop", "gospel music", "afrobeats", "rock music", "dance", "concert"], "art": ["painting", "sculpture", "photography", "drawing", "street art", "museum", "graphic design", "pottery", "calligraphy", "art movement", "artist", "gallery"], "nature": ["animal", "bird", "ocean", "forest", "mountain", "river", "flower", "insect", "desert", "climate", "wildlife", "ecosystem"], "pets": ["dog", "cat", "aquarium", "horse", "rabbit", "pet", "parrot", "livestock", "puppy", "veterinary", "animal breed", "farm"], "science": ["astronomy", "planet", "robot", "chemistry", "physics", "medicine", "invention", "computer", "energy", "microscope", "biology", "engineering"], "history": ["ancient history", "kingdom", "castle", "explorer", "map", "ancient rome", "pyramid", "archaeology", "monument", "empire", "civilization", "museum"], "cars": ["automobile", "sports car", "motorcycle", "truck", "electric vehicle", "racing", "bus", "bicycle", "car manufacturer", "engine", "highway", "classic car"], "movies": ["film", "cinema", "animation", "documentary", "television series", "actor", "film director", "film genre", "film festival", "theatre", "screenplay", "film studio"], "education": ["school", "university", "mathematics", "library", "language", "student", "exam", "teacher", "curriculum", "learning", "academy", "scholarship"], "business": ["business", "entrepreneur", "startup", "finance", "bank", "market", "retail", "agriculture", "economy", "investment", "company", "trade"], "gardening": ["gardening", "garden", "vegetable", "flower", "houseplant", "tree", "herb", "landscape", "compost", "greenhouse", "fruit", "soil"], "kids": ["toy", "cartoon", "children", "playground", "nursery", "birthday", "child development", "school", "fairy tale", "game", "puppet", "education"]});
+
+/* ===== 29 new categories (from the interest list) ===== */
+Object.assign(SEC,{"c_outfit": "Outfit ideas", "c_cooking": "Cooking", "c_quotes": "Quotes", "c_hairinsp": "Hair inspiration", "c_plants": "Plants", "c_tattoos": "Tattoos", "c_homereno": "Home renovation", "c_party": "Party ideas", "c_photo": "Photography", "c_workouts": "Workouts", "c_baking": "Baking", "c_homedecor": "Home decor", "c_nails": "Nail trends", "c_aesthetics": "Aesthetics", "c_classroom": "Classroom ideas", "c_popculture": "Pop culture", "c_wallpapers": "Phone wallpapers", "c_greetings": "Cute greetings", "c_cars": "Cars", "c_animals": "Cute animals", "c_smallspaces": "Small spaces", "c_sneakers": "Sneakers", "c_anime": "Anime and comics", "c_travel": "Travel", "c_weddings": "Weddings", "c_diyprojects": "DIY projects", "c_games": "Video game customization", "c_drawing": "Drawing", "c_relaxation": "Relaxation"});
+Object.assign(GEN,{"c_outfit": ["fashion", "clothing", "outfit", "wardrobe", "dress", "style"], "c_cooking": ["cooking", "cuisine", "recipe", "chef", "dish", "kitchen"], "c_quotes": ["quotation", "proverb", "aphorism", "motivational", "wisdom", "philosophy"], "c_hairinsp": ["hairstyle", "braid", "hair care", "hairdressing", "haircut", "hair"], "c_plants": ["houseplant", "botany", "succulent", "plant care", "fern", "cactus"], "c_tattoos": ["tattoo", "tattooing", "body art", "ink", "tattoo artist", "flash art"], "c_homereno": ["home improvement", "renovation", "remodeling", "house building", "construction", "flooring"], "c_party": ["celebration", "birthday", "festival", "gathering", "feast", "banquet"], "c_photo": ["photography", "photograph", "camera", "portrait", "photographer", "lens"], "c_workouts": ["strength training", "exercise", "fitness", "workout", "aerobic", "calisthenics"], "c_baking": ["baking", "bread", "pastry", "cake", "cookie", "dough"], "c_homedecor": ["interior design", "home decoration", "living room", "bedroom", "furniture", "soft furnishings"], "c_nails": ["nail art", "manicure", "nail polish", "nail care", "nail", "nails"], "c_aesthetics": ["aesthetic", "minimalism", "vintage", "art movement", "style", "design"], "c_classroom": ["classroom", "teaching", "education", "school", "pedagogy", "learning"], "c_popculture": ["popular culture", "celebrity", "television", "music", "internet culture", "entertainment"], "c_wallpapers": ["wallpaper", "smartphone", "mobile phone", "desktop wallpaper", "screensaver", "phone"], "c_greetings": ["greeting card", "greeting", "birthday card", "greetings", "card", "well wishes"], "c_cars": ["car", "automobile", "sports car", "electric car", "motor vehicle", "truck"], "c_animals": ["cute animal", "pet", "animal", "kitten", "puppy", "rabbit"], "c_smallspaces": ["small apartment", "tiny house", "studio apartment", "compact living", "micro apartment", "small house"], "c_sneakers": ["sneaker", "running shoe", "footwear", "basketball shoe", "trainer", "shoe"], "c_anime": ["anime", "manga", "comics", "animation", "comic book", "graphic novel"], "c_travel": ["travel", "tourism", "tourist destination", "holiday", "resort", "journey"], "c_weddings": ["wedding", "bride", "marriage", "wedding dress", "bridal", "ceremony"], "c_diyprojects": ["do it yourself", "woodworking", "handicraft", "crafts", "sewing", "upcycling"], "c_games": ["video game", "game console", "gaming", "game controller", "gaming setup", "modding"], "c_drawing": ["drawing", "sketch", "illustration", "pencil", "art", "drawing technique"], "c_relaxation": ["meditation", "spa", "relaxation", "yoga", "mindfulness", "sleep"]});
+Object.assign(DATA,{"c_outfit": [["Street style", "street style outfit"], ["Smart casual", "smart casual outfit"], ["Denim looks", "denim outfit fashion"], ["Summer dresses", "summer dress fashion"], ["Layering", "layered outfit fashion"], ["Capsule wardrobe", "wardrobe clothes fashion"]], "c_cooking": [["Home cooking", "home cooking dinner"], ["Soups", "soup bowl"], ["Pasta", "pasta dish"], ["Fresh salads", "fresh salad"], ["Grilling", "grilling food"], ["Spices", "spices kitchen"]], "c_quotes": [["Life quotes", "typography quote"], ["Wisdom", "wisdom quote typography"], ["Inspiration", "inspirational words"], ["Love quotes", "love words typography"], ["Motivation", "motivation words"], ["Friendship", "friendship quote"]], "c_hairinsp": [["Braids", "braided hairstyle"], ["Curly hair", "curly hair"], ["Short cuts", "short haircut"], ["Locs", "locs hair"], ["Updos", "updo hairstyle"], ["Hair colour", "hair colour"]], "c_plants": [["Houseplants", "houseplant"], ["Succulents", "succulent plant"], ["Indoor plants", "indoor plant decor"], ["Ferns", "fern plant"], ["Herbs", "herb plant"], ["Cacti", "cactus plant"]], "c_tattoos": [["Fine line", "fine line tattoo"], ["Floral tattoo", "floral tattoo"], ["Minimal ink", "minimal tattoo"], ["Blackwork", "blackwork tattoo"], ["Lettering", "lettering tattoo"], ["Geometric", "geometric tattoo"]], "c_homereno": [["Kitchen remodel", "kitchen renovation"], ["Bathroom upgrade", "bathroom renovation"], ["Open plan", "open plan house"], ["Staircase", "staircase design"], ["Flooring", "flooring renovation"], ["Garden makeover", "home renovation exterior"]], "c_party": [["Birthday party", "birthday party decor"], ["Dinner party", "dinner party table"], ["Cake table", "party cake"], ["Themed party", "themed party decoration"], ["Outdoor party", "outdoor party"], ["Party lights", "party lights"]], "c_photo": [["Portraits", "portrait photography"], ["Street photography", "street photography"], ["Landscapes", "landscape photography"], ["Night shots", "night photography"], ["Black and white", "black and white photography"], ["Product photos", "product photography"]], "c_workouts": [["Home workout", "home workout"], ["Strength training", "strength training"], ["HIIT", "high intensity interval training"], ["Stretching", "stretching exercise"], ["Core workout", "core exercise"], ["Cardio", "cardio exercise"]], "c_baking": [["Bread", "bread baking"], ["Cookies", "cookies baking"], ["Cakes", "cake baking"], ["Pastry", "pastry baking"], ["Muffins", "muffin baking"], ["Pies", "pie baking"]], "c_homedecor": [["Living room", "living room decor"], ["Bedroom", "bedroom decor"], ["Wall art", "wall art decor"], ["Lighting", "home lighting decor"], ["Plants indoors", "indoor plants decor"], ["Cushions", "cushion decor"]], "c_nails": [["Gel nails", "gel nail polish"], ["Nail art", "nail art"], ["French tips", "french manicure"], ["Short nails", "short nails manicure"], ["Glitter nails", "glitter nails"], ["Nude nails", "nude nail polish"]], "c_aesthetics": [["Minimalist", "minimalism aesthetic"], ["Vintage", "vintage aesthetic"], ["Dark academia", "dark academia aesthetic"], ["Cottagecore", "cottagecore"], ["Y2K", "y2k fashion"], ["Pastel", "pastel aesthetic"]], "c_classroom": [["Reading corner", "reading corner classroom"], ["Learning posters", "classroom poster"], ["Art class", "art classroom"], ["Science lab", "school science lab"], ["Group work", "classroom learning"], ["Library", "school library"]], "c_popculture": [["Television", "television series"], ["Music icons", "pop music"], ["Viral moments", "internet culture"], ["Film stars", "film actor"], ["Fashion icons", "fashion icon"], ["Video games", "video game culture"]], "c_wallpapers": [["Abstract", "abstract art wallpaper"], ["Nature scenes", "landscape wallpaper"], ["Night sky", "night sky stars"], ["Minimal", "minimal wallpaper"], ["Ocean", "ocean wallpaper"], ["Mountains", "mountain wallpaper"]], "c_greetings": [["Good morning", "good morning greeting"], ["Birthday cards", "birthday greeting card"], ["Thank you", "thank you card"], ["Get well", "get well greeting"], ["Love notes", "love greeting card"], ["Congratulations", "congratulations card"]], "c_cars": [["Sports cars", "sports car"], ["Electric cars", "electric car"], ["SUVs", "sport utility vehicle"], ["Classic cars", "classic car"], ["Supercars", "supercar"], ["Trucks", "pickup truck"]], "c_animals": [["Puppies", "puppy dog"], ["Kittens", "kitten cat"], ["Rabbits", "rabbit animal"], ["Baby animals", "baby animal"], ["Birds", "colorful bird"], ["Otters", "otter animal"]], "c_smallspaces": [["Tiny apartments", "small apartment"], ["Studio living", "studio apartment"], ["Small kitchens", "small kitchen design"], ["Compact bedrooms", "small bedroom design"], ["Tiny houses", "tiny house"], ["Storage ideas", "small space storage"]], "c_sneakers": [["Running shoes", "running shoe"], ["Basketball shoes", "basketball shoe"], ["Retro sneakers", "retro sneakers"], ["Trainers", "trainers footwear"], ["Canvas shoes", "canvas sneakers"], ["Leather sneakers", "leather sneakers"]], "c_anime": [["Anime", "anime"], ["Manga", "manga"], ["Superheroes", "comic book superhero"], ["Studio Ghibli", "Studio Ghibli"], ["Graphic novels", "graphic novel"], ["Cartoons", "cartoon animation"]], "c_travel": [["Beaches", "tropical beach"], ["City breaks", "city travel"], ["Mountains", "mountain travel"], ["Road trips", "road trip"], ["Safari", "safari wildlife"], ["Old towns", "historic town"]], "c_weddings": [["Wedding dress", "wedding dress"], ["Bridal flowers", "bridal bouquet"], ["Wedding cake", "wedding cake"], ["Venue decor", "wedding decoration"], ["Ceremony", "wedding ceremony"], ["Table settings", "wedding table"]], "c_diyprojects": [["Woodworking", "woodworking project"], ["Upcycling", "upcycled furniture"], ["Sewing", "sewing project"], ["Painting", "painting project"], ["Candles", "homemade candles"], ["Macrame", "macrame craft"]], "c_games": [["Controllers", "video game controller"], ["Custom consoles", "game console modification"], ["Gaming setup", "gaming setup"], ["Keyboards", "gaming keyboard"], ["Skins", "video game skin"], ["Headsets", "gaming headset"]], "c_drawing": [["Pencil sketches", "pencil drawing"], ["Portraits", "portrait drawing"], ["Ink drawing", "ink drawing"], ["Animals", "animal drawing"], ["Figure drawing", "figure drawing"], ["Doodles", "doodle art"]], "c_relaxation": [["Meditation", "meditation"], ["Spa", "spa treatment"], ["Calm spaces", "calm room"], ["Breathing", "breathing exercise"], ["Bath time", "bathtub relaxation"], ["Sleep", "sleep"]]});
+Object.assign(NEWSC_NEW,{"c_outfit":["(outfit OR \"street style\" OR \"fashion trends\" OR \"what to wear\")",new RegExp("outfit|style|wear|fashion|dress|look|denim|jacket|trend",'i'),"fast","outfit fashion"],"c_cooking":["(cooking OR recipe OR \"home cooking\" OR chef)",new RegExp("cook|recipe|chef|kitchen|dish|meal|dinner|cuisine|food",'i'),"mid","cooking recipe"],"c_quotes":["(quote OR quotes OR proverb OR \"famous quote\")",new RegExp("quote|proverb|saying|wisdom|said|words|aphorism",'i'),"slow","quotes wisdom"],"c_hairinsp":["(hairstyle OR hairstyles OR braids OR haircut)",new RegExp("hair|braid|locs|curl|cut|style|updo|weave",'i'),"mid","hairstyle"],"c_plants":["(\"house plants\" OR houseplant OR succulent OR \"plant care\")",new RegExp("plant|succulent|fern|cactus|herb|leaf|leaves|garden|flower",'i'),"slow","houseplant plants"],"c_tattoos":["(tattoo OR tattoos OR \"tattoo artist\" OR \"body art\")",new RegExp("tattoo|ink|body art|artist",'i'),"mid","tattoo"],"c_homereno":["(\"home renovation\" OR renovation OR remodel OR \"home improvement\")",new RegExp("renovat|remodel|improv|upgrade|build|kitchen|bathroom|floor|house|home",'i'),"slow","home renovation"],"c_party":["(\"party ideas\" OR birthday OR celebration OR \"dinner party\")",new RegExp("party|birthday|celebrat|festival|dinner|event|decor",'i'),"fast","birthday party"],"c_photo":["(photography OR photographer OR \"photo shoot\" OR camera)",new RegExp("photo|camera|lens|portrait|shoot|image|picture",'i'),"mid","photography camera"],"c_workouts":["(workout OR \"strength training\" OR \"home workout\" OR fitness)",new RegExp("workout|exercise|training|fitness|gym|strength|cardio|stretch|core",'i'),"fast","workout fitness"],"c_baking":["(baking OR bread OR cake OR pastry)",new RegExp("bak|bread|cake|pastry|cookie|dough|pie|muffin|oven",'i'),"mid","baking bread"],"c_homedecor":["(\"home decor\" OR \"interior design\" OR \"living room\" OR \"home decoration\")",new RegExp("decor|interior|design|room|home|furnish|lamp|cushion|wall",'i'),"slow","home decor"],"c_nails":["(\"nail art\" OR manicure OR \"nail trends\" OR \"nail polish\")",new RegExp("nail|manicure|polish|gel|pedicure",'i'),"fast","nail art manicure"],"c_aesthetics":["(aesthetic OR aesthetics OR minimalism OR vintage)",new RegExp("aesthetic|minimal|vintage|style|design|retro|art",'i'),"mid","aesthetic style"],"c_classroom":["(classroom OR teaching OR \"classroom ideas\" OR \"school activities\")",new RegExp("class|teach|school|learn|education|student|lesson",'i'),"mid","classroom teaching"],"c_popculture":["(\"pop culture\" OR celebrity OR \"popular culture\" OR \"internet culture\")",new RegExp("culture|celebrit|music|film|tv|series|star|viral|entertain",'i'),"fast","pop culture entertainment"],"c_wallpapers":["(\"phone wallpaper\" OR wallpaper OR smartphone OR \"mobile phone\")",new RegExp("wallpaper|phone|screen|display|smartphone|mobile|wall",'i'),"fast","wallpaper phone"],"c_greetings":["(\"greeting card\" OR greetings OR \"birthday card\" OR \"good morning\")",new RegExp("greet|card|wish|birthday|morning|thank|congrat|love",'i'),"mid","greeting card"],"c_cars":["(\"electric vehicle\" OR \"new car\" OR automaker OR \"car review\")",new RegExp("\\bcars?\\b|vehicle|electric|suv|motor|auto|truck|bike|driv",'i'),"fast","car vehicle"],"c_animals":["(\"cute animals\" OR puppies OR kittens OR \"baby animals\")",new RegExp("animal|pet|dog|cat|puppy|kitten|rabbit|bird|otter|baby",'i'),"mid","cute animals pets"],"c_smallspaces":["(\"small apartment\" OR \"tiny house\" OR \"studio apartment\" OR \"small space\")",new RegExp("small|tiny|studio|apartment|compact|flat|house|space",'i'),"slow","small apartment home"],"c_sneakers":["(sneakers OR sneaker OR \"running shoes\" OR trainers)",new RegExp("sneaker|shoe|trainer|footwear|running|basketball",'i'),"fast","sneakers shoes"],"c_anime":["(anime OR manga OR comics OR \"graphic novel\")",new RegExp("anime|manga|comic|animat|cartoon|graphic|superhero",'i'),"mid","anime manga comics"],"c_travel":["(travel OR tourism OR \"travel destinations\" OR holiday)",new RegExp("travel|touris|destination|holiday|vacation|resort|trip|beach|visit|city",'i'),"mid","travel tourism"],"c_weddings":["(wedding OR weddings OR bride OR bridal)",new RegExp("wedding|bride|bridal|marriage|ceremony|groom|reception",'i'),"mid","wedding bride"],"c_diyprojects":["(\"DIY\" OR woodworking OR handicraft OR \"craft project\")",new RegExp("\\bdiy\\b|craft|wood|sew|paint|make|build|project|handmade",'i'),"mid","diy crafts"],"c_games":["(\"video game\" OR gaming OR \"game console\" OR console)",new RegExp("game|gaming|console|controller|playstation|xbox|nintendo|steam|esports|modd",'i'),"fast","video game gaming"],"c_drawing":["(drawing OR sketch OR illustration OR \"art drawing\")",new RegExp("draw|sketch|illustrat|pencil|art|paint",'i'),"mid","drawing sketch"],"c_relaxation":["(relaxation OR meditation OR mindfulness OR \"self care\")",new RegExp("relax|meditat|spa|calm|breath|mindful|sleep|wellness|yoga",'i'),"slow","relaxation wellness"]});
+Object.assign(NEWSC,NEWSC_NEW);
 const SKIP=/disambiguation|referred to by the same term/i,LM={};
 const WL={};
 function wlist(q,o){const k=q+"|"+o;
@@ -996,7 +1188,8 @@ function queriesBase(f){
  const G=GEN[f.s]||[],g0=G[0]||"";
  return[...(f.dyn?[f.q]:[f.q,f.title]),...G,...MORE.map(x=>g0+" "+x)]}
 function streamer(f,onGrow,init){
- const qs=queriesOf(f),sf=(f.s&&DATA[f.s])?f.s:(f.ctx&&DATA[f.ctx]?f.ctx:null),re=f.c?crx(f.c):null,out=init?init.out.slice():[],seen=new Set(out.map(p=>p.h)),DEPTH=1500;
+ const sm=f.dyn&&f.t&&!f.ctx&&!(f.c&&f.s&&DATA[f.s]&&DATA[f.s].some(a=>a[0]===f.t))?matcher(f.t):null;
+ const qs=sm?[...variants(f.t).map(v=>(v+" "+(f.c||"")).trim()),...queriesOf(f)]:queriesOf(f),sf=(f.s&&DATA[f.s])?f.s:(f.ctx&&DATA[f.ctx]?f.ctx:null),re=f.c?crx(f.c):null,out=init?init.out.slice():[],seen=new Set(out.map(p=>p.h)),DEPTH=1500;
  let qi=init?init.qi:0,off=init?init.off:0,target=0,prom=null,done=false;
  async function run(){
   while(!done&&out.length<target){
@@ -1008,7 +1201,7 @@ function streamer(f,onGrow,init){
     if(w.i!==qi||w.o!==off)continue;
     const x=await w.p;
     if(x.err){stop=true;break}
-    x.l.forEach(p=>{if((!re||re.test(p.h+" "+p.desc))&&(!sf||relOK(sf,p,false))&&!seen.has(p.h)&&out.length<12000){seen.add(p.h);out.push(p)}});
+    x.l.forEach(p=>{if((!re||re.test(p.h+" "+p.desc))&&(!sf||relOK(sf,p,false))&&(!sm||sm(p.h+" "+(p.desc||"")))&&!seen.has(p.h)&&out.length<12000){seen.add(p.h);out.push(p)}});
     if(x.more){off+=50;if(off>=DEPTH){qi++;off=0}}else{qi++;off=0}
     if(qi>=qs.length||out.length>=12000)done=true;
     onGrow(out);
@@ -1044,14 +1237,14 @@ async function openMag(k){
  const fin=()=>{if(!cur||cur.k!==k)return;if(!cur.pages.length)cur.pages=[{h:"No pages found",p:["Try another search."]}];draw("");
   phP.then(ph=>{if(!cur||cur.k!==k||!ph.length)return;cur.ph=ph;addCover(k,ph);const y=$("#rd").scrollTop;draw("");$("#rd").scrollTop=y})};
  let init=null;
- try{const c=JSON.parse(localStorage.getItem("ml2:"+k));if(c&&c.pos&&Date.now()-c.t<6048e5&&c.t>bust)init={out:c.l.filter(x=>x[1]&&!BAD.has(x[0])).map(x=>({h:x[0],w:1,thumb:x[1],desc:x[2]})),qi:c.pos.qi,off:c.pos.off}}catch(e){}
+ try{const c=JSON.parse(localStorage.getItem("ml3:"+k));if(c&&c.pos&&Date.now()-c.t<6048e5&&c.t>bust)init={out:c.l.filter(x=>x[1]&&!BAD.has(x[0])).map(x=>({h:x[0],w:1,thumb:x[1],desc:x[2]})),qi:c.pos.qi,off:c.pos.off}}catch(e){}
  let tm=0;
  const sync=out=>{if(!cur||cur.k!==k)return;
   const apply=()=>{tm=0;if(!cur||cur.k!==k)return;cur.pages=withCover([...base,...out].filter(p=>!BAD.has(p.h)));cur.more=!st.done();
    if(!first&&(out.length||st.done())){first=true;fin()}else if(first)upd()};
   if(!first||st.done()){clearTimeout(tm);apply()}else if(!tm)tm=setTimeout(apply,350);
   if(!saved&&!init&&out.length>=330){saved=true;const d=JSON.stringify({t:Date.now(),l:out.slice(0,420).map(p=>[p.h,p.thumb,(p.desc||"").slice(0,70)]),pos:st.pos()});
-   try{localStorage.setItem("ml2:"+k,d)}catch(e){Object.keys(localStorage).filter(x=>x.startsWith("ml")).forEach(x=>localStorage.removeItem(x));try{localStorage.setItem("ml2:"+k,d)}catch(e2){}}}};
+   try{localStorage.setItem("ml3:"+k,d)}catch(e){Object.keys(localStorage).filter(x=>x.startsWith("ml")).forEach(x=>localStorage.removeItem(x));try{localStorage.setItem("ml3:"+k,d)}catch(e2){}}}};
  const st=streamer(f,sync,init);cur.st=st;
  if(init&&init.out.length){cur.pages=withCover([...base,...init.out]);first=true;fin()}
  else if(base.length){first=true;cur.pages=withCover([...base]);fin()}
@@ -1283,7 +1476,13 @@ function fbLoad(){return fbP||(fbP=new Promise((res,rej)=>{
  const add=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)});
  add("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js").then(()=>add("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js")).then(()=>{
   if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
-  res(firebase.auth())}).catch(e=>{fbP=null;rej(e)})}))}
+  const a=firebase.auth();
+  res(a.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{}).then(()=>a))}).catch(e=>{fbP=null;rej(e)})}))}
+const nativeG=()=>!!(window.MWNative&&typeof window.MWNative.googleSignIn==="function");
+/* the app calls these after native Google sign-in finishes */
+let mwGPend=null;
+window.mwGoogleToken=async t=>{const r=mwGPend;mwGPend=null;if(!r)return;try{const a=await fbLoad();r.ok(await a.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(t)))}catch(e){r.fail(e)}};
+window.mwGoogleError=c=>{const r=mwGPend;mwGPend=null;if(r)r.fail({code:c==="cancelled"?"auth/popup-closed-by-user":"auth/native-failed"})};
 const getPerm=e=>{try{return localStorage.getItem("mwperm:"+e)==="1"}catch(er){return false}};
 function fbErr(e){const c=(e&&e.code)||"";
  const m={"auth/email-already-in-use":"This email already has an account. Please tap Sign In.","auth/invalid-email":"Please type a correct email address.","auth/weak-password":"Your password is too short. Use at least 6 characters.","auth/missing-password":"Please type your password.","auth/user-not-found":"No account was found for this email. Please tap Sign Up.","auth/wrong-password":"The email or password is not right.","auth/invalid-credential":"The email or password is not right.","auth/invalid-login-credentials":"The email or password is not right.","auth/too-many-requests":"Too many tries. Please wait a few minutes and try again.","auth/network-request-failed":"No internet connection. Please check it and try again.","auth/operation-not-allowed":"This sign-in method is not turned on yet. In Firebase open Authentication, then Sign-in method, and turn it on.","auth/popup-blocked":"Your browser blocked the Google window. Please allow pop-ups and try again.","auth/account-exists-with-different-credential":"This email already has an account with a password. Please sign in with your email and password.","auth/user-disabled":"This account has been turned off.","auth/unauthorized-domain":"This website is not allowed yet. In Firebase open Authentication, then Settings, then Authorized domains, and add it.","auth/operation-not-supported-in-this-environment":"Please open the app from its website address in your browser."};
@@ -1314,18 +1513,28 @@ async function submitAuth(){
  b.disabled=false}
 async function googleIn(){
  const x=$("#aux");x.classList.remove("ok");x.textContent="Opening Google…";
- try{const a=await fbLoad(),p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+ try{
   let cr;
-  try{cr=await a.signInWithPopup(p)}
-  catch(er){const c=er&&er.code;
-   if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){await a.signInWithRedirect(p);return}
-   if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"){x.textContent="";return}
-   throw er}
+  if(nativeG()){
+   /* inside the Android app: the phone's own Google sign-in, then Firebase signs in with its token */
+   cr=await new Promise((ok,fail)=>{mwGPend={ok,fail};try{window.MWNative.googleSignIn()}catch(e){mwGPend=null;fail(e)}});
+  }else{
+   /* in a normal browser: the Google popup */
+   const a=await fbLoad(),p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+   try{cr=await a.signInWithPopup(p)}
+   catch(er){const c=er&&er.code;
+    if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){await a.signInWithRedirect(p);return}
+    throw er}
+  }
   const u=cr.user,isNew=!!(cr.additionalUserInfo&&cr.additionalUserInfo.isNewUser);
   AU={s:u.uid,e:u.email,n:u.displayName||"",perm:getPerm(u.email),v:u.emailVerified};saveAU();
   if(isNew&&!AU.perm){step(3);$("#aut").textContent="Save photos to your gallery"}
   else{closeAuth();tst("Welcome, "+(AU.n||AU.e)+".")}
- }catch(er){x.textContent=fbErr(er)}}
+ }catch(er){
+  const c=er&&er.code;
+  if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"){x.textContent="";return}
+  if(c==="auth/native-failed")x.textContent="Google sign-in did not finish. Please try again.";
+  else x.textContent=fbErr(er)}}
 async function resetPw(){const x=$("#aux"),e=$("#aue").value.trim();x.classList.remove("ok");
  if(!mailOK(e)){x.textContent="Type your email in the box above first, then tap Forgot your password.";return}
  x.textContent="Sending…";
@@ -1360,10 +1569,10 @@ const saveST=()=>{try{localStorage.setItem("mwset",JSON.stringify(ST))}catch(e){
 function applyTheme(){document.documentElement.classList.toggle("light",!ST.dark);let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=ST.dark?"#000000":"#ffffff"}
 const getDl=()=>{try{return JSON.parse(localStorage.getItem("mwdl")||"[]")}catch(e){return[]}};
 function recDl(t,u){try{const a=getDl();a.unshift({t:t||"Photo",u,d:Date.now()});localStorage.setItem("mwdl",JSON.stringify(a.slice(0,100)))}catch(e){}}
-const MENU=[["Browse",[["home","Home"],["cats","Categories"],["lib","My Library"],["dl","Downloads"]]],["Account",[["acct","My Account"],["set","Settings"]]],["Information",[["pp","Privacy Policy"],["tc","Terms & Conditions"],["contact","Contact Us"],["about","About Us"]]]];
+const MENU=[["Browse",[["home","Home"],["cats","Categories"],["com","Community"],["lib","My Library"],["dl","Downloads"]]],["Account",[["acct","My Account"],["set","Settings"]]],["Information",[["pp","Privacy Policy"],["tc","Terms & Conditions"],["contact","Contact Us"],["about","About Us"]]]];
 const MIC={"home": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z\"/></svg>", "cats": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg>", "lib": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z\"/><path d=\"M4 21.5A2.5 2.5 0 0 1 6.5 19H20\"/></svg>", "dl": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4M4 20h16\"/></svg>", "acct": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/></svg>", "set": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/></svg>", "pp": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>", "tc": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v5h5M9 13h6M9 17h6\"/></svg>", "contact": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>", "about": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.01\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/></svg>"},MCH="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg>";
 const miBtn=(k,t,c)=>`<button class="mi${c||""}" data-mi="${k}"><span class="mic">${MIC[k]}</span><span class="mt">${esc(t)}</span>${c?"":`<span class="mch">${MCH}</span>`}</button>`;
-MIC.signin="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3\"/></svg>";MIC.signup="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6\"/></svg>";
+MIC.com=MIC.cats;MIC.signin="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3\"/></svg>";MIC.signup="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6\"/></svg>";
 function renderMenu(){
  const acct=AU?[["acct","My Account"],["set","Settings"]]:[["signin","Sign In"],["signup","Sign Up"],["set","Settings"]];
  const G=[["Browse",MENU[0][1]],["Account",acct],["Information",MENU[2][1]]];
@@ -1399,6 +1608,7 @@ ck:`<h3 id="sec-ck">Cookie Policy</h3>
 <p><b>Your control.</b> You can clear the saved pictures in Settings, and you can block or delete cookies in your browser settings. If you block them, parts of the app or the ads may stop working.</p>`};
 const rowT=(l,k,on,sub)=>`<button class="bigb" data-tg="${k}"><span>${l}${sub?`<small>${sub}</small>`:""}</span><span class="tgl${on?" on":""}">${on?"ON":"OFF"}</span></button>`;
 const PAGES={
+community:()=>{setTimeout(()=>comGo("all"),0);return{t:"Community",h:""}},
 cats:()=>({t:"Categories",h:`<p>Tap a category to open it.</p>`+Object.keys(DATA).map(k=>`<button class="bigb" data-cat="${k}">${esc(SEC[k]||k)}<span>›</span></button>`).join("")}),
 dl:()=>{const a=getDl();return{t:"Downloads",h:a.length?`<p>Photos you saved. They are in your phone's Downloads folder or gallery.</p>`+a.map((x,i)=>`<div class="bigb dlr"><img alt="" loading="lazy" src="${esc(x.u)}"><div><b>${esc(x.t)}</b><br><button class="mini" data-dla="${i}">⬇ Download again</button><button class="mini" data-dlr="${i}">Remove</button></div></div>`).join(""):`<p>You have not downloaded any photos yet. Open a magazine and tap the ⬇ button on a picture.</p>`}},
 set:()=>{const pic=myPic();return{t:"Settings",h:`<h3>Profile Settings</h3>`+(AU?`<div class="pav" id="pav" style="${pic?`background-image:url(${pic})`:""}">${pic?"":esc((((AU.n||AU.e||"?").trim()[0])||"?").toUpperCase())}</div>
@@ -1458,6 +1668,7 @@ $("#sm").addEventListener("click",e=>{const b=e.target.closest("[data-mi]");if(!
  const m=b.dataset.mi;
  if(m==="home")return goHome();
  if(m==="cats")return openPage("cats");
+ if(m==="com"){closeMenu();return openPage("community")}
  if(m==="lib"){closeMenu();closePage();if(cur)closeMag();showFav();scrollTo(0,0);return}
  if(m==="dl")return openPage("dl");
  if(m==="signin"){closeMenu();return openAuth("in")}
@@ -1605,13 +1816,14 @@ function moreAct(){if(view==="explore"||view==="search")loadPins();else if(view=
 async function loadPins(){
  if(exBusy||!exKind)return;exBusy=true;const kind=exKind,bx=$("#more"),secs=Object.keys(DATA);let s="",kw,off;
  if(kind==="explore"){s=pickSec(exN);const G=GEN[s]||[],b0=G.length?G[(seed+exN)%G.length]:s;kw=(G.length&&b0!==G[0])?b0+" "+G[0]:b0;off=(((seed>>5)%5)+Math.floor(exN/secs.length))*50}
- else{const G=exScope?(GEN[exScope]||[]):[];kw=exTerm+(country?" "+country:"")+(G.length?" "+G[0]:"");off=exN*50;s=exScope||""}
+ else{const G=exScope?(GEN[exScope]||[]):[],V=variants(exTerm);kw=V[exN%V.length]+(country?" "+country:"")+(G.length?" "+G[0]:"");off=Math.floor(exN/V.length)*50;s=exScope||""}
  const r=await wlist((exN%2===0 && kind==="explore")?kw+" "+new Date().getFullYear():kw,off);
  if(exKind!==kind||(kind==="explore"&&view!=="explore")||(kind==="search"&&view!=="search")||r.err){exBusy=false;return}
- const items=r.l.filter(p=>!exSeen.has(p.h)&&!BAD.has(p.h)&&((kind==="search"&&!exScope)||relOK(s,p,true))).slice(0,30);
+ const items=r.l.filter(p=>!exSeen.has(p.h)&&!BAD.has(p.h)&&(kind==="search"?(matcher(exTerm)(p.h+" "+(p.desc||""))&&(!exScope||relOK(s,p,true))):relOK(s,p,true))).slice(0,30);
  items.forEach(p=>exSeen.add(p.h));
  if(kind==="search")items.sort((a,b)=>tierOf(b.h,exTerm)-tierOf(a.h,exTerm));
- const vids=await commonsVids(kw,kind==="search"?exN*24:0);
+ let vids=await commonsVids(kw,kind==="search"?exN*24:0);
+ if(kind==="search")vids=vids.filter(v=>matcher(exTerm)(vtitle(v.t)));
  if(exKind!==kind||(kind==="explore"&&view!=="explore")||(kind==="search"&&view!=="search")){exBusy=false;return}
  let vi=0,html="";
  items.forEach((p,k)=>{if(k%2===1&&vi<vids.length){html+=pvideo(s,p,vids[vi++])}else html+=pcard(p,s)});
@@ -1621,7 +1833,7 @@ async function loadPins(){
  bx.querySelectorAll(".pvid:not([data-o])").forEach(el=>{el.dataset.o=1;const vd=el.querySelector("video");
   vd.addEventListener("error",()=>el.remove(),true);if(VIO)VIO.observe(el)});
  exN++;exBusy=false;
- if(items.length<8&&exN<40)loadPins()}
+ if(items.length<8&&exN<(kind==="search"?10:40))loadPins()}
 const CV=new Set(); /* video titles already shown, so a video never repeats */
 let keepY=0,vtok=0,vioN=0;
 const VC_KEY="vc3:";
@@ -1665,17 +1877,22 @@ async function lobbyVideos(){
  if(country){qs=[((GEN[sec]||[])[0]||"culture")+" "+country,"culture "+country];max=4}
  else if(sec&&sec!=="all"){const G=GEN[sec]||[];qs=[G[seed%(G.length||1)]||SEC[sec]];max=4}
  else{qs=Object.keys(DATA).sort(()=>Math.random()-.5).slice(0,5).map(k=>(GEN[k]||[k])[0]);max=6}
- const lists=await Promise.all(qs.map(q=>commonsVids(q)));
- if(my!==vtok||view!=="sec")return;
- const seenT=new Set(),vids=lists.flat().filter(v=>!seenT.has(v.t)&&seenT.add(v.t)).sort(()=>Math.random()-.5).slice(0,max),main=$("#main");
- if(!vids.length){if(!lobbyVideos.retry){lobbyVideos.retry=1;setTimeout(lobbyVideos,4000)}return}
- if(!main)return;
- const isAll=sec==="all";
- vids.forEach((v,k)=>{const tmp=document.createElement("div");tmp.innerHTML=vhtml(v,sec&&SEC[sec]?SEC[sec]:"Video");
-  const el=tmp.firstElementChild;
+ const main=$("#main");if(!main)return;
+ /* the places are reserved first, so nothing below moves when the videos arrive */
+ const isAll=sec==="all",slots=[];
+ for(let k=0;k<max;k++){const el=document.createElement("div");el.className="vslot";el.setAttribute("aria-hidden","true");
   if(isAll){if(k<3)main.insertBefore(el,main.children[k]||null);else main.appendChild(el)}
   else main.insertBefore(el,main.children[2*k+1]||null);
-  watchVid(el)})}
+  slots.push(el)}
+ const lists=await Promise.all(qs.map(q=>commonsVids(q)));
+ if(my!==vtok||view!=="sec"){slots.forEach(e=>e.remove());return}
+ const seenT=new Set(),vids=lists.flat().filter(v=>!seenT.has(v.t)&&seenT.add(v.t)).sort(()=>Math.random()-.5).slice(0,max);
+ const left=[];
+ slots.forEach((el,k)=>{if(vids[k]){const tmp=document.createElement("div");tmp.innerHTML=vhtml(vids[k],sec&&SEC[sec]?SEC[sec]:"Video");
+   const t=tmp.firstElementChild;el.replaceWith(t);watchVid(t)}else left.push(el)});
+ /* no video for a place: a photo of the same category fills it, same size */
+ if(left.length)photoFill(left,isAll?newsCats(1)[0]:sec);
+}
 /* ----- full-screen video page ----- */
 /* a video opens like a magazine page: the video on top, more videos underneath */
 let vbStack=[];
