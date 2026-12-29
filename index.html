@@ -786,16 +786,23 @@ const MODMSG={
  "bad-image":"That photo could not be used. Try a smaller one.",
  "not-configured":"Photo checks are not set up yet, so photos cannot be saved right now.",
  "api-error":"We could not check this photo right now. Please try again later.",
- unavailable:"We could not check this photo right now. Please try again later."};
+ unavailable:"We could not check this photo right now. Please try again later.",
+ "not-deployed":"The photo check is not turned on for this website yet, so photos cannot be saved here.",
+ "server-error":"The photo check had a problem on the server, so photos cannot be saved right now.",
+ busy:"Too many photo checks at the moment. Please wait a minute and try again."};
 async function modCheck(dataUrl){
+ let seen404=0,lastErr="";
  for(const u of ["/.netlify/functions/moderate","/api/moderate"]){
   try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
    const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({image:dataUrl}),signal:c.signal});
    clearTimeout(t);
-   if(r.status===404)continue;
-   if(!r.ok)return{ok:false,code:"unavailable"};
+   if(r.status===404){seen404++;continue}
+   if(r.status===429)return{ok:false,code:"busy"};
+   if(!r.ok){lastErr=u+" "+r.status;console.error("photo check",lastErr);return{ok:false,code:"server-error"}}
    const j=await r.json();return j&&j.ok===true?{ok:true}:{ok:false,code:(j&&j.code)||"unavailable"}
-  }catch(e){}}
+  }catch(e){lastErr=u+" "+e.message;console.error("photo check",lastErr)}}
+ /* neither address answered: the check is not deployed on this site */
+ if(seen404===2)return{ok:false,code:"not-deployed"};
  return{ok:false,code:"unavailable"}}
 async function userPhotos(db,uids){
  const out={};
