@@ -549,6 +549,39 @@ body:has(#vfull.on) #bnav{display:none}
 .clike.on{color:#e0245e}
 .cprof{text-align:center;padding:8px 0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .cprof .cfol{margin:6px 0}
+.pf{max-width:560px;margin:0 auto;padding:4px 16px 40px;color:var(--ink)}
+.pfhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 2px}
+.pfname{font:700 1.55rem Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.pfic{background:none;border:0;color:var(--ink);font-size:1.5rem;padding:4px}
+.pfcard{display:flex;align-items:center;gap:16px;margin-top:12px}
+.pfav{position:relative;width:96px;height:96px;border-radius:50%;flex:none;background:#1f1f1f center/cover no-repeat;color:#fff;font:700 2.4rem Georgia,serif;display:grid;place-items:center;border:2px solid var(--line);cursor:pointer}
+.pfcam{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 1.3rem system-ui;border:3px solid var(--paper)}
+.pfstats{display:flex;flex:1;justify-content:space-around}
+.pfst{background:none;border:0;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;font:inherit}
+.pfst b{font:700 1.2rem system-ui}
+.pfst small{color:var(--mu);font-size:.78rem}
+.pfat{color:var(--mu);margin:12px 0 0;font:600 .9rem system-ui}
+.pfbio{margin:6px 0 0;font:500 .95rem system-ui}
+.pfchip{margin-top:6px;padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);font:600 .85rem system-ui}
+.pfbtns{display:flex;gap:8px;margin:14px 0 4px}
+.pfbtn{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:700 .92rem system-ui;text-align:center;display:block;width:100%;margin:8px 0}
+.pfbtn.alt{background:transparent}
+.pfedit{padding:12px 0 6px}
+.pfedit label{display:block;margin-top:10px}
+.pfedit textarea.pin{min-height:64px;resize:vertical}
+.pftabs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px}
+.pftabs button{flex:1;background:none;border:0;padding:12px 0;color:var(--mu);font-size:1.15rem}
+.pftabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.pfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.pft{position:relative;aspect-ratio:3/4;border:0;padding:0;overflow:hidden;background:#1a1a1a;color:#fff;text-align:left}
+.pft img{width:100%;height:100%;object-fit:cover;display:block}
+.pft span{position:absolute;inset:0;padding:10px;font:600 .8rem system-ui;overflow:hidden;line-height:1.3}
+.pft i{position:absolute;left:6px;bottom:5px;font:600 .72rem system-ui;font-style:normal;background:#000b;padding:2px 7px;border-radius:9px}
+.pfempty{text-align:center;padding:34px 16px}
+.pfempty h3,.pfh{font:700 1.2rem Georgia,serif;margin:6px 0}
+.pfout{text-align:center;padding:24px 8px}
+.cav{overflow:hidden;padding:0}
+.cav img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1c1c1c,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s;overflow:hidden}
@@ -744,6 +777,30 @@ const tpn=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;retu
 const NOW=new Date(),YEAR=NOW.getFullYear(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][NOW.getMonth()];
 const nof=t=>MON+" "+YEAR;
 const tpa=t=>`tp tp${tpn(t)}" data-no="${nof(t)}`;
+/* ===================== PHOTO SAFETY CHECK ===================== */
+/* Every photo is checked by an AI service before it is saved. If the check fails for any reason, nothing is saved. */
+const MODMSG={
+ adult:"This photo was removed. It shows adult or sexual content, which is not allowed here.",
+ violence:"This photo was removed. It shows violent or graphic content, which is not allowed here.",
+ racy:"This photo was removed. It is too revealing for this app.",
+ "bad-image":"That photo could not be used. Try a smaller one.",
+ "not-configured":"Photo checks are not set up yet, so photos cannot be saved right now.",
+ "api-error":"We could not check this photo right now. Please try again later.",
+ unavailable:"We could not check this photo right now. Please try again later."};
+async function modCheck(dataUrl){
+ for(const u of ["/.netlify/functions/moderate","/api/moderate"]){
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+   const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({image:dataUrl}),signal:c.signal});
+   clearTimeout(t);
+   if(r.status===404)continue;
+   if(!r.ok)return{ok:false,code:"unavailable"};
+   const j=await r.json();return j&&j.ok===true?{ok:true}:{ok:false,code:(j&&j.code)||"unavailable"}
+  }catch(e){}}
+ return{ok:false,code:"unavailable"}}
+async function userPhotos(db,uids){
+ const out={};
+ await Promise.all([...new Set(uids.filter(Boolean))].map(async u=>{try{const s=await db.collection("users").doc(u).get();out[u]=s.exists?(s.data().photo||""):""}catch(e){out[u]=""}}));
+ return out}
 /* ===================== COMMUNITY: post, like, follow ===================== */
 const COM={mode:"all",uid:null,cursor:null,seen:new Set(),busy:false};
 let cmImg="",fsP=null;
@@ -792,8 +849,8 @@ async function comLoad(reset){
   if(snap.empty&&reset)box.innerHTML=`<p class="note">${COM.mode==="user"?"No posts yet.":"No posts yet. Be the first to post!"}</p>`;
   if(snap.docs.length)COM.cursor=snap.docs[snap.docs.length-1];
   $("#cmmore").hidden=snap.size<15;
-  const me=myUid(),out=[];
-  for(const d of snap.docs){if(COM.seen.has(d.id))continue;COM.seen.add(d.id);out.push(await postHTML(db,d.id,d.data(),me))}
+  const me=myUid(),out=[],pics=await userPhotos(db,snap.docs.map(x=>x.data().uid));
+  for(const d of snap.docs){if(COM.seen.has(d.id))continue;COM.seen.add(d.id);out.push(await postHTML(db,d.id,{...d.data(),pic:pics[d.data().uid]||""},me))}
   box.insertAdjacentHTML("beforeend",out.join(""))
  }catch(e){
   console.error(e);
@@ -806,7 +863,7 @@ async function postHTML(db,id,p,me){
   if(p.uid!==me)fol=(await db.collection("follows").doc(me+"_"+p.uid).get()).exists}
  const when=p.createdAt&&p.createdAt.toMillis?p.createdAt.toMillis():0;
  return `<article class="cpost" data-id="${esc(id)}">
-  <div class="chd"><button class="cav" data-com="user" data-uid="${esc(p.uid)}" aria-label="Open profile">${ini(p.name)}</button>
+  <div class="chd"><button class="cav" data-com="user" data-uid="${esc(p.uid)}" aria-label="Open profile">${p.pic?`<img alt="" src="${esc(p.pic)}">`:ini(p.name)}</button>
    <div class="cwho"><button class="cname" data-com="user" data-uid="${esc(p.uid)}">${esc(p.name||"Member")}</button><small>${ago(when)}</small></div>
    ${me&&me!==p.uid?`<button class="cfol${fol?" on":""}" data-com="follow" data-uid="${esc(p.uid)}">${fol?"Following":"Follow"}</button>`:""}</div>
   ${p.text?`<p class="ctx">${esc(p.text)}</p>`:""}
@@ -825,7 +882,8 @@ async function comPost(){
  const t=($("#cmt").value||"").trim(),note=$("#cmnote");
  if(!t&&!cmImg){note.textContent="Write something or add a photo first.";return}
  const btn=document.querySelector('[data-com="post"]');if(btn)btn.disabled=true;note.textContent="Posting…";
- try{const db=await fsLoad();await ensureUser(db);
+ try{if(cmImg){const m=await modCheck(cmImg);if(!m.ok){note.textContent=MODMSG[m.code]||MODMSG.unavailable;return}}
+  const db=await fsLoad();await ensureUser(db);
   await db.collection("posts").add({uid:myUid(),name:myName(),text:t,img:cmImg,likes:0,createdAt:FV().serverTimestamp()});
   db.collection("users").doc(myUid()).update({posts:FV().increment(1)}).catch(()=>{});
   cmImg="";comGo("all");tst("Posted.")
@@ -1620,13 +1678,36 @@ set:()=>{const pic=myPic();return{t:"Settings",h:`<h3>Profile Settings</h3>`+(AU
 `<h3>Language</h3><div class="bigb"><span>🌐 Language</span><select class="lsel notranslate" translate="no" id="stlang" aria-label="App language">${LANGS.map(l=>`<option value="${l[1]}"${l[1]===LANG?" selected":""}>${esc(l[0])}</option>`).join("")}</select></div><p class="note" id="stln">${LANG==="en"?"":"The app is being translated automatically. Translation by Google Translate."}</p>
 <h3>Storage</h3><button class="bigb" data-act="clear"><span>🧹 Clear Cache<small>Removes saved pictures. Your account and library stay.</small></span><span>›</span></button>
 <h3>About this app</h3><div class="bigb"><span>App Version</span><b>${APP_VERSION}</b></div>`}},
-profile:()=>{const pic=myPic(),ini=AU?esc((((AU.n||AU.e||"?").trim()[0])||"?").toUpperCase()):"";
- return{t:"Profile",h:AU?`<div class="pav big" data-act="pic" role="button" aria-label="Change profile picture" style="${pic?`background-image:url(${pic})`:""}">${pic?"":ini}<span class="pcam">📷</span></div>
-<p class="note" style="text-align:center">Tap the picture to add or change it</p>
-<h3 style="text-align:center;margin-top:6px">${esc(AU.n||"Your name")}</h3><p class="note" style="text-align:center">${esc(AU.e)}</p>
-<label for="stn"><b>Name</b></label><input class="pin" id="stn" maxlength="40" value="${esc(AU.n||"")}" placeholder="Your name"><button class="pbtn" data-act="name">Save name</button>
-<button class="pbtn alt" data-act="settings">⚙️ Settings</button><button class="pbtn alt" data-act="logout">Sign out</button>`
- :`<div class="pav big">${USVG}</div><p style="text-align:center">You are not signed in yet.</p><button class="pbtn" data-act="signin">Sign in</button><button class="pbtn alt" data-act="signup">Sign up</button>`}},
+profile:()=>{
+ if(!AU)return{t:"Profile",h:`<div class="pf"><div class="pfout"><div class="pfav" style="margin:0 auto">${USVG}</div>
+   <h3 class="pfh">Your profile</h3><p class="note" style="text-align:center">Sign in to post, follow people and see your posts here.</p>
+   <button class="pfbtn" data-act="signin">Sign in</button><button class="pfbtn alt" data-act="signup">Sign up</button></div></div>`};
+ setTimeout(pfLoad,0);
+ const pic=myPic(),ini=esc((((AU.n||AU.e||"?").trim()[0])||"?").toUpperCase()),handle=esc((AU.n||AU.e||"member").toLowerCase().replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"")||"member");
+ return{t:"Profile",h:`<div class="pf">
+  <div class="pfhead"><span class="pfname">${esc(AU.n||"Your name")}</span><button class="pfic" data-act="settings" aria-label="Settings">⚙</button></div>
+  <div class="pfcard">
+   <div class="pfav" data-act="pic" role="button" aria-label="Change profile picture" style="${pic?`background-image:url(${pic})`:""}">${pic?"":ini}<span class="pfcam" aria-hidden="true">+</span></div>
+   <div class="pfstats">
+    <button class="pfst" data-pf="following"><b id="pfFg">–</b><small>Following</small></button>
+    <div class="pfst"><b id="pfFo">–</b><small>Followers</small></div>
+    <div class="pfst"><b id="pfLk">–</b><small>Likes</small></div>
+   </div></div>
+  <p class="pfat">@${handle}</p>
+  <div id="pfBio" class="pfbio"></div>
+  <div class="pfbtns"><button class="pfbtn" data-pf="edit">Edit profile</button><button class="pfbtn" data-pf="com">Community</button></div>
+  <div class="pfedit" id="pfEdit" hidden>
+   <label for="stn"><b>Name</b></label><input class="pin" id="stn" maxlength="40" value="${esc(AU.n||"")}" placeholder="Your name">
+   <label for="pfbioin"><b>Bio</b></label><textarea class="pin" id="pfbioin" maxlength="80" placeholder="Tell people about you">${""}</textarea>
+   <button class="pbtn" data-pf="save">Save profile</button>
+   <button class="pbtn alt" data-act="logout">Sign out</button>
+  </div>
+  <div class="pftabs" role="tablist"><button class="on" data-pf="grid" aria-label="My posts">▦</button><button data-pf="liked" aria-label="Liked posts">♡</button></div>
+  <div id="pfgrid" class="pfgrid"></div>
+  <div id="pfempty" class="pfempty" hidden>
+   <h3>Share your first post</h3><p class="note">Photos and thoughts you post in Community show up here.</p>
+   <button class="pfbtn" data-pf="upload">Upload</button></div>
+ </div>`}},
 priv:()=>({t:"Privacy",h:`<p>Simple words. Tap a button to jump to a part.</p>
 <button class="bigb" data-jump="pp">🔒 Privacy Policy<span>›</span></button>
 <button class="bigb" data-jump="tc">📄 Terms &amp; Conditions<span>›</span></button>
@@ -1696,8 +1777,15 @@ function clearCache(){
  tst("Cache cleared. Pictures will load fresh.")}
 function saveName(){const v=($("#stn").value||"").trim().slice(0,40);if(v.length<2){tst("Please type your name.");return}AU.n=v;try{localStorage.setItem("mwn:"+AU.e,v)}catch(e){}saveAU();fbLoad().then(a=>a.currentUser&&a.currentUser.updateProfile({displayName:v})).catch(()=>{});tst("Name saved.");rePage()}
 const sq=(f,w)=>new Promise(r=>{const i=new Image;i.onload=()=>{const m=Math.min(i.width,i.height),c=document.createElement("canvas");c.width=c.height=w;c.getContext("2d").drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,w,w);URL.revokeObjectURL(i.src);r(c.toDataURL("image/jpeg",.82))};i.onerror=()=>r(null);i.src=URL.createObjectURL(f)});
-$("#stf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f||!AU)return;const d=await sq(f,200);if(!d){tst("That picture could not be used.");return}
- try{localStorage.setItem("mwpic:"+AU.e,d)}catch(er){tst("Not enough space to save the picture.");return}paintAcc();tst("Profile picture saved.");rePage()});
+$("#stf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f||!AU)return;
+ const d=await sq(f,200);if(!d){tst(MODMSG["bad-image"]);return}
+ tst("Checking your photo…");
+ const m=await modCheck(d);
+ if(!m.ok){tst(MODMSG[m.code]||MODMSG.unavailable);return}
+ try{localStorage.setItem("mwpic:"+AU.e,d)}catch(er){tst("Not enough space to save the picture.");return}
+ try{const db=await fsLoad();await db.collection("users").doc(myUid()).set({photo:d,name:myName()},{merge:true})}
+ catch(er){console.error(er);tst("Saved on this phone. Could not share it with the community yet.");paintAcc();rePage();return}
+ paintAcc();tst("Profile picture saved.");rePage()});
 async function saveImg(u,title){
  if(!AU){tst("Please sign in or sign up first to download.");return}if(!AU.perm){openAuth("perm");return}
  const n=(title||"photo").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".jpg";
@@ -1719,6 +1807,47 @@ $("#pgc").addEventListener("click",e=>{const t=e.target.closest("[data-cat],[dat
  if(d.act==="logout"){closePage();doLogout();return}
  if(d.dla!==undefined){const x=getDl()[+d.dla];if(x)saveImg(x.u,x.t);return}
  if(d.dlr!==undefined){const a=getDl();a.splice(+d.dlr,1);try{localStorage.setItem("mwdl",JSON.stringify(a))}catch(er){}rePage()}});
+/* profile: stats, bio, posts grid (real data once signed in) */
+function pfSetTxt(id,v){const el=$("#"+id);if(el)el.textContent=v}
+async function pfLoad(){
+ if(!AU||!$("#pfgrid"))return;const uid=myUid();
+ try{const db=await fsLoad();
+  const u=await db.collection("users").doc(uid).get(),d=u.exists?u.data():{};
+  pfSetTxt("pfFg",d.following||0);pfSetTxt("pfFo",d.followers||0);
+  const pfa=$(".pfav");if(pfa&&!myPic()&&d.photo){pfa.style.backgroundImage="url("+d.photo+")";pfa.textContent=""}
+  const bio=$("#pfBio");if(bio)bio.innerHTML=d.bio?`<span>${esc(d.bio)}</span>`:`<button class="pfchip" data-pf="edit">+ Add bio</button>`;
+  const ta=$("#pfbioin");if(ta)ta.value=d.bio||"";
+  const ps=await db.collection("posts").where("uid","==",uid).get();
+  const list=ps.docs.map(x=>x.data()).sort((a,b)=>((b.createdAt&&b.createdAt.toMillis&&b.createdAt.toMillis())||0)-((a.createdAt&&a.createdAt.toMillis&&a.createdAt.toMillis())||0));
+  pfSetTxt("pfLk",list.reduce((n,p)=>n+(p.likes||0),0));
+  pfTiles(list)
+ }catch(e){console.error(e);pfSetTxt("pfLk","0");pfTiles([])}}
+function pfTiles(list){
+ const box=$("#pfgrid"),empty=$("#pfempty");if(!box)return;
+ if(!list.length){box.innerHTML="";if(empty)empty.hidden=false;return}
+ if(empty)empty.hidden=true;
+ box.innerHTML=list.map(p=>`<button class="pft" data-pf="open" aria-label="Open post">${p.img?`<img alt="" src="${esc(p.img)}">`:`<span>${esc((p.text||"").slice(0,90))}</span>`}<i>♡ ${p.likes||0}</i></button>`).join("")}
+async function pfLiked(){
+ try{const db=await fsLoad(),FP=firebase.firestore.FieldPath;
+  const ls=await db.collectionGroup("likes").where(FP.documentId(),"==",myUid()).get();
+  const out=[];for(const l of ls.docs){const pd=await db.collection("posts").doc(l.ref.parent.parent.id).get();if(pd.exists)out.push(pd.data())}
+  pfTiles(out)
+ }catch(e){console.error(e);pfTiles([]);const b=$("#pfgrid");if(b)b.insertAdjacentHTML("beforebegin",'<p class="note" style="text-align:center">Could not load liked posts.</p>')}}
+async function pfSave(){
+ const b=($("#pfbioin").value||"").trim().slice(0,80);
+ saveName();
+ try{const db=await fsLoad();await db.collection("users").doc(myUid()).set({bio:b,name:AU.n||AU.e||"Member"},{merge:true});tst("Profile saved.")}
+ catch(e){console.error(e);tst("Could not save the bio.")}
+ setTimeout(()=>{if(PG.n==="profile")openPage("profile")},300)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pf]");if(!t)return;const a=t.dataset.pf;
+ if(a==="edit"){const p=$("#pfEdit");if(p){p.hidden=!p.hidden;if(!p.hidden)$("#stn").focus()}return}
+ if(a==="save")return pfSave();
+ if(a==="com"){closePage();return openPage("community")}
+ if(a==="upload"){closePage();return openPage("community")}
+ if(a==="following"){closePage();openPage("community");setTimeout(()=>comGo("follow"),250);return}
+ if(a==="open"){closePage();openPage("community");setTimeout(()=>comOpenUser(myUid()),250);return}
+ if(a==="grid"||a==="liked"){document.querySelectorAll("[data-pf=grid],[data-pf=liked]").forEach(b=>b.classList.toggle("on",b.dataset.pf===a));
+   return a==="grid"?pfLoad():pfLiked()}});
 function paintNav(){const pg=$("#pgv").classList.contains("on");
  const on=pg?(PG.n==="profile"?"me":""):(view==="explore"?"exp":view==="fav"?"lib":(view==="cty"||view==="country")?"cty":"home");
  document.querySelectorAll("#bnav .bn").forEach(b=>b.classList.toggle("on",b.dataset.bn===on))}
